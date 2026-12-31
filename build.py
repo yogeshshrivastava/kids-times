@@ -48,7 +48,7 @@ HTML_VOID_ELEMENTS = frozenset(
 )
 
 ALLOWED_BADGE_COLORS = frozenset(
-    {"indigo", "blue", "green", "purple", "coral", "teal", "gold"}
+    {"indigo", "blue", "green", "purple", "coral", "teal", "gold", "rose"}
 )
 
 # Unicode ranges covering emoji / pictographs that should never appear in <svg><text>.
@@ -387,6 +387,25 @@ def render_world_news(section: dict[str, Any], svg_library: dict[str, str]) -> s
     )
 
 
+def render_sports(section: dict[str, Any] | None, svg_library: dict[str, str]) -> str:
+    if not section:
+        return ""
+    header = render_section_header(section["icon"], section["title"], section["subtitle"])
+    cards = "\n\n".join(
+        render_story_card(s, svg_library, f"sports.stories[{i}]")
+        for i, s in enumerate(section["stories"])
+    )
+    callout = render_callout(section.get("callout"), "rose", context="sports.callout")
+    return (
+        '        <section id="sports" class="section theme-rose">\n'
+        f"{header}\n\n"
+        '          <div class="grid-2">\n'
+        f"{cards}\n"
+        f"          </div>{callout}\n"
+        "        </section>"
+    )
+
+
 def render_word_of_week(section: dict[str, Any], svg_library: dict[str, str]) -> str:
     header = render_section_header(section["icon"], section["title"], section["subtitle"])
     svg_markup = resolve_svg(section, svg_library, "word_of_week")
@@ -530,10 +549,16 @@ def render_edition(
         ("#us-news", data["us_news"].get("nav_label", "🇺🇸 US News")),
         ("#science", data["science"].get("nav_label", "🔬 Science")),
         ("#world-news", data["world_news"].get("nav_label", "🌍 World News")),
-        ("#word-of-week", data["word_of_week"].get("nav_label", "📖 Word of the Week")),
-        ("#history", data["history"].get("nav_label", "🚀 This Day in History")),
-        ("#weather", data["weather"].get("nav_label", "🌦️ Weather")),
     ]
+    if data.get("sports"):
+        nav_items.append(("#sports", data["sports"].get("nav_label", "🏆 Sports")))
+    nav_items.extend(
+        [
+            ("#word-of-week", data["word_of_week"].get("nav_label", "📖 Word of the Week")),
+            ("#history", data["history"].get("nav_label", "🚀 This Day in History")),
+            ("#weather", data["weather"].get("nav_label", "🌦️ Weather")),
+        ]
+    )
     nav_links = "\n".join(
         f'      <a href="{href}">{esc(label)}</a>' for href, label in nav_items
     )
@@ -553,6 +578,7 @@ def render_edition(
         "{{US_NEWS_SECTION}}": render_us_news(data["us_news"], svg_library),
         "{{SCIENCE_SECTION}}": render_science(data["science"], svg_library),
         "{{WORLD_NEWS_SECTION}}": render_world_news(data["world_news"], svg_library),
+        "{{SPORTS_SECTION}}": render_sports(data.get("sports"), svg_library),
         "{{WORD_OF_WEEK_SECTION}}": render_word_of_week(data["word_of_week"], svg_library),
         "{{HISTORY_SECTION}}": render_history(data["history"], svg_library),
         "{{WEATHER_SECTION}}": render_weather(data["weather"], svg_library),

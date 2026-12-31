@@ -191,6 +191,82 @@
       "source_url": "https://www.zsl.org/what-we-do/projects/echo-parakeet-management-programme"
     }
   },
+  "sports": {
+    "icon": "🏆",
+    "nav_label": "🏆 Sports",
+    "title": "Sports Arena: Bay Area, Team India & World Champions",
+    "subtitle": "Warriors hoops, 49ers playoff push, India’s cricket sweep, and global speed chess!",
+    "stories": [
+      {
+        "illustration": "sports-warriors",
+        "badge": "🏀 Golden State Warriors",
+        "badge_color": "blue",
+        "title": "Curry Shines on Christmas as Warriors Battle Through December",
+        "paragraphs": [
+          "The **Golden State Warriors** wrapped up a busy 14-game December stretch — highlighted by a 116–106 road win in Cleveland and a festive Christmas Day showcase at Chase Center where **Stephen Curry** drained four three-pointers and scored **23 points** against the Denver Nuggets.",
+          "Hovering near .500 (~16–17) in a super-tight Western Conference race, Golden State is gearing up for a big New Year push in January!"
+        ],
+        "sources": [
+          {
+            "label": "Basketball-Reference (Christmas Box Score)",
+            "url": "https://www.basketball-reference.com/boxscores/202612250GSW.html"
+          },
+          {
+            "label": "2026–27 Warriors Schedule",
+            "url": "https://www.basketball-reference.com/teams/GSW/2027_games.html"
+          }
+        ]
+      },
+      {
+        "illustration": "sports-49ers",
+        "badge": "🏈 San Francisco 49ers",
+        "badge_color": "rose",
+        "title": "49ers Eye Big Levi’s Stadium Showdown Against the Eagles",
+        "paragraphs": [
+          "After a tough Week 16 defensive battle on December 27 against the Kansas City Chiefs at Arrowhead Stadium (a 20–9 setback), the **San Francisco 49ers** are heading back home to **Levi’s Stadium**.",
+          "Up next on **Sunday, January 3**: a massive Week 17 NFC showdown against the **Philadelphia Eagles** with major playoff seeding on the line!"
+        ],
+        "source": "San Francisco 49ers Official Schedule",
+        "source_url": "https://www.49ers.com/schedule/"
+      },
+      {
+        "illustration": "sports-india-cricket",
+        "badge": "🏏 India Cricket Team",
+        "badge_color": "indigo",
+        "title": "Team India Sweeps Sri Lanka 3–0 in Record-Smashing T20I Thriller!",
+        "paragraphs": [
+          "What a December for **Team India**! After winning the ODI series against Sri Lanka **2–1** (powered by unbeaten centuries from **Shubman Gill** and **Virat Kohli**), India completed a **3–0 T20I sweep** on December 27 in Pune.",
+          "In a wild finale featuring **39 sixes**, teenage batting sensation **Vaibhav Suryavanshi** smashed **66 runs off just 25 balls** as India posted 259/6 to win by 17 runs!"
+        ],
+        "source": "BCCI — Sri Lanka Tour of India 2026",
+        "source_url": "https://www.bcci.tv/series/international/65d2b784-4a75-41ca-8415-a345042030d6/sri-lanka-in-india-9061"
+      },
+      {
+        "illustration": "sports-international",
+        "badge": "🌍 International Update",
+        "badge_color": "teal",
+        "title": "Young Stars & Legends Rule World Rapid & Blitz Chess in Istanbul",
+        "paragraphs": [
+          "Speed chess took over the international spotlight in Istanbul! Twenty-year-old Indian Grandmaster **Pranav Venkatesh** stunned the chess world by capturing the **2026 FIDE World Rapid Championship**.",
+          "In the Blitz finals, **Magnus Carlsen** won a record **10th World Blitz crown** against 18-year-old Turkish phenom **Ediz Gurel**, while China’s **Zhu Jiner** defeated England’s young prodigy **Bodhana Sivanandan** for the Women’s Blitz title!"
+        ],
+        "sources": [
+          {
+            "label": "Mint (World Rapid)",
+            "url": "https://www.livemint.com/sports/news/magnus-carlsen-caught-off-guard-by-pranav-venkateshs-world-rapid-title-norwegian-says-indian-came-out-of-nowhere-11798642530625.html"
+          },
+          {
+            "label": "Big News Network (World Blitz)",
+            "url": "https://www.bignewsnetwork.com/news/279534401/carlsen-retains-world-blitz-chess-crown-in-turkiye-zhu-jiner-wins-women-title"
+          }
+        ]
+      }
+    ],
+    "callout": {
+      "label": "🗣️ Locker Room Question:",
+      "text": "Which sport would you rather try for a day — draining a buzzer-beater three-pointer, hitting a cricket six, throwing a touchdown pass, or winning a 3-minute speed chess match?"
+    }
+  },
   "word_of_week": {
     "icon": "📖",
     "nav_label": "📖 Word of the Week",

@@ -21,7 +21,7 @@ def main() -> None:
         word = data.get("word_of_week", {}).get("word", "")
         hist = data.get("history", {}).get("title", "")
         print(f"\n[{date_iso}] Word: {word} | History: {hist}")
-        for section_key in ("top_stories", "us_news", "science"):
+        for section_key in ("top_stories", "us_news", "science", "sports"):
             for story in data.get(section_key, {}).get("stories", []):
                 print(f"  - ({section_key}) {story.get('title', '')}")
         for ed in data.get("world_news", {}).get("editions", []):

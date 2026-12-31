@@ -33,17 +33,31 @@ python3 .agents/skills/kids-times-edition/scripts/list_recent.py
 
 Determine the target edition date (`YYYY-MM-DD`, defaulting to today's local Pacific date unless the user specifies another date).
 
-### 2. Research Fresh Content & Today's San Ramon Weather
+### 2. Tiered Subagent Research & Narrative Workflow
 
-Use live web search (and NWS forecast for San Ramon, CA) to gather verified facts and direct `https://` source links for all 7 sections:
+Distribute work across models so data collection is fast and parallel while storytelling uses the strongest model:
 
-1. **Top Stories (2 featured cards):** Two exciting, verified recent breakthroughs or big kid-friendly news events (science, space, dinosaurs, nature, or inspiring achievements).
-2. **US News (3 cards + `callout` "Think About It"):** Positive kid-relevant US stories (kid heroes, health/school wins, heartwarming or playful news).
-3. **Science Lab (3 cards):** Fascinating recent discoveries in nature, animals, robotics, space, or inventions.
-4. **World News (India Edition: 2 stories, UK Edition: 2 stories, + `callout` "Good News Bonus"):** Inspiring youth awards/education, wildlife comebacks, or community wins.
-5. **Word of the Week:** A fun vocabulary word not used in recent editions, with `part_of_speech`, phonetic `pronunciation`, kid-friendly `definition`, and 3 `details` cards (`💡 Example Sentence`, `📜 Cool Origin`, `🎯 Mini Challenge`).
-6. **This Day in History:** A notable milestone that happened on the target edition's **month and day**, with `stamp_prefix`, `year`, `headline`, 2 concise paragraphs, `callout` ("Mind-Blowing Fact"), and a verified source link.
-7. **San Ramon Weather (Today Only):** Today's high, low, evening temp, rain probability, wind, any active Contra Costa County NWS advisory/watch, a warm kid-friendly `"🧥 How it feels:"` note, and source link `https://forecast.weather.gov/MapClick.php?lat=37.7799&lon=-121.978`.
+#### Step 2A — Fast Parallel Collection (`research` subagents on `Model: "flash"`)
+Launch **4 parallel `research` subagents** (`TypeName: "research"`, `Model: "flash"`) in one turn, passing each the target date and the recent deduplication list from Step 1:
+
+1. **Top Stories & Science Scout:** Gather verified recent facts, dates, and publisher sources for **Top Stories (2)**, **Science Lab (3)**, and **This Day in History** (matching the edition's month and day).
+2. **US & World News Scout:** Gather verified kid-friendly stories and sources for **US News (3)**, **India Edition (2)**, **UK Edition (2)**, and **Good News Bonus (1)**.
+3. **Sports Desk Scout:** Gather verified latest updates and sources for **Golden State Warriors**, **San Francisco 49ers**, **India Cricket Team**, and **International Sports** (e.g., chess, football/soccer, tennis, Olympics, athletics).
+4. **Weather & Vocabulary Scout:** Gather **today's San Ramon, CA weather only** (high, low, evening temp, rain chance, wind, active Contra Costa NWS alert — no 5-day forecast) plus a fresh **Word of the Week** candidate (unused in recent editions) with pronunciation and origin.
+
+Resolve any temporary search redirect URLs returned by scouts to direct canonical `https://` publisher URLs before writing the JSON (and always use `https://forecast.weather.gov/MapClick.php?lat=37.7799&lon=-121.978` for San Ramon Weather).
+
+#### Step 2B — Kid-Friendly Narrative Synthesis (Primary Intelligent Model)
+Once all 4 scouts return, the **primary coordinator (strongest reasoning/writing model)** formulates the raw research into a cohesive, upbeat **Kids Times** narrative written for curious 7–12-year-olds across all 8 sections:
+
+1. **Top Stories (2 featured cards):** Clear, exciting explanations of two big breakthroughs or events.
+2. **US News (3 cards + `callout` "Think About It"):** Positive kid-relevant stories + an engaging family discussion question.
+3. **Science Lab (3 cards):** Vivid, accurate explanations of cool discoveries in nature, robotics, animals, or space.
+4. **World News (India Edition: 2 stories, UK Edition: 2 stories, + `callout` "Good News Bonus"):** Inspiring youth, education, and wildlife wins.
+5. **Sports Arena (4 cards + `callout` "Locker Room Question"):** Energetic recaps for **Golden State Warriors**, **San Francisco 49ers**, **India Cricket Team**, and **International Sports**.
+6. **Word of the Week:** Fun vocabulary word with `part_of_speech`, phonetic `pronunciation`, kid-friendly `definition`, and 3 `details` cards (`💡 Example Sentence`, `📜 Cool Origin`, `🎯 Mini Challenge`).
+7. **This Day in History:** Engaging story for the target month & day with `stamp_prefix`, `year`, `headline`, 2 concise paragraphs, `callout` ("Mind-Blowing Fact"), and verified source link.
+8. **San Ramon Weather (Today Only):** Accurate today-only numbers + warm, practical `"🧥 How it feels:"` clothing advice.
 
 ### 3. Write Edition JSON & Validate Locally
 

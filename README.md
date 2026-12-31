@@ -2,7 +2,7 @@
 
 ## Summary
 
-**Kids Times** is a cheerful, illustrated, 100% offline-ready static newspaper for kids. Each edition includes kid-friendly Top Stories, US News, Science Lab, World News (India & UK), Word of the Week, This Day in History, clickable verified source links for deep dives, and today's San Ramon weather.
+**Kids Times** is a cheerful, illustrated, 100% offline-ready static newspaper for kids. Each edition includes kid-friendly Top Stories, US News, Science Lab, World News (India & UK), Sports (Warriors, 49ers, India Cricket & International), Word of the Week, This Day in History, clickable verified source links for deep dives, and today's San Ramon weather.
 
 - **Live Website:** https://yogeshshrivastava.github.io/kids-times/
 - **Archive:** [docs/archive/](docs/archive/)

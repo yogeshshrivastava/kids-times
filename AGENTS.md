@@ -60,6 +60,10 @@ When visually verifying changes in a browser, check:
 
 ## Helper Scripts & References
 
+- **Tiered Subagent Model Strategy (defined in `kids-times-edition` skill):**
+  - **Collection:** Fan out 4 parallel `research` subagents on `Model: "flash"` (Top Stories/Science/History, US/World News, Sports Desk, San Ramon Weather/Word).
+  - **Narrative Synthesis:** Use the primary intelligent model (`inherit` / `pro`) to transform verified facts into a cohesive, age-appropriate kid-friendly narrative (`data/editions/YYYY-MM-DD.json`) and custom SVGs.
+  - **Visual QA:** Delegate desktop (`1280×900`) & mobile (`390×844`) inspection to the `browser` subagent on `Model: "flash"`.
 - **Deduplication & SVG inventory:**
   ```bash
   python3 .agents/skills/kids-times-edition/scripts/list_recent.py

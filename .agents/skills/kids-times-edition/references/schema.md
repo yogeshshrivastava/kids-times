@@ -25,7 +25,7 @@ Supported on story cards, World News `story` items, `callout`, `history`, and `w
 All URLs must begin with `https://`. `build.py` automatically renders `target="_blank" rel="noopener noreferrer"` and `&nbsp;↗`.
 
 ## Badge Colors
-Allowed values for `badge_color`: `indigo`, `blue`, `green`, `purple`, `coral`, `teal`, `gold`.
+Allowed values for `badge_color`: `indigo`, `blue`, `green`, `purple`, `coral`, `teal`, `gold`, `rose`.
 
 ## Illustrations
 Every story card, World News edition box, Word of the Week, History, and Weather item requires either:
@@ -36,6 +36,7 @@ Recommended aspect ratios:
 - Top Stories: `400x200`
 - US News & Science Lab: `320x150`
 - World News (India / UK): `380x135`
+- Sports Arena (Warriors / 49ers / India Cricket / International): `400x170`
 - Word of the Week: `340x120`
 - This Day in History: `240x165`
 - San Ramon Weather: `280x120`
@@ -46,6 +47,7 @@ Recommended aspect ratios:
 - `us_news`: `icon`, `nav_label`, `title`, `subtitle`, `stories[]`, optional `callout`
 - `science`: `icon`, `nav_label`, `title`, `subtitle`, `stories[]`, optional `callout`
 - `world_news`: `icon`, `nav_label`, `title`, `subtitle`, `editions[]` (`key`: `india` or `uk`, `flag`, `title`, `illustration`/`svg`, `stories[]`), optional `callout`
+- `sports`: `icon`, `nav_label`, `title`, `subtitle`, `stories[]` (4 cards: Golden State Warriors, San Francisco 49ers, India Cricket Team, International Sports), optional `callout`
 - `word_of_week`: `icon`, `nav_label`, `title`, `subtitle`, `illustration`/`svg`, `part_of_speech`, `word`, `pronunciation`, `definition`, `details[]` (`heading`, `text`)
 - `history`: `icon`, `nav_label`, `title`, `subtitle`, `illustration`/`svg`, `stamp_prefix`, `year`, `headline`, `paragraphs[]`, optional `callout`, `source`/`source_url`
 - `weather`: `icon`, `nav_label`, `title`, `subtitle`, `illustration`/`svg`, `location_label`, `emoji`, `temp_main`, `temp_details`, `conditions[]`, optional `note` (`label`, `text`), `how_it_feels` (`label`, `text`), `source`/`source_url`
