@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "date_iso": "2026-12-30",
+    "date_display": "Wednesday, December 30, 2026",
+    "date_short": "Wed, Dec 30, 2026",
+    "edition_pill": "✨ Special Illustrated Winter Edition • Vol. 2",
+    "brand": "Kids Times",
+    "tagline": "Curious stories, bright science, happy news from around the world, dinosaurs, and spacewalks — written just for kids!",
+    "location": "San Ramon, California",
+    "offline_badge": "🎨 Illustrated & 100% Offline-Ready",
+    "footer_stars": "⭐ 📰 ⭐",
+    "footer_note": "Illustrated with embedded artwork — opens cleanly offline in Chrome, Safari, or any web browser with zero external downloads!"
+  },
+  "top_stories": {
+    "icon": "🌟",
+    "nav_label": "🌟 Top Stories",
+    "title": "Top Stories: Dinosaurs & Spacewalk!",
+    "subtitle": "Two big breakthroughs making headlines on December 29, 2026",
+    "stories": [
+      {
+        "illustration": "dino-fossil",
+        "badge": "🦖 Fossil Discovery",
+        "badge_color": "indigo",
+        "title": "Hidden Dinosaur Cousins Were Hiding as Velociraptors!",
+        "paragraphs": [
+          "Scientists using a clever new computer method to study fossil skulls in Mongolia’s Gobi Desert found that dinosaurs once labeled as one species (*Velociraptor mongoliensis*) were actually **four distinct species**! One brand-new genus and species is named ***Pterolestes fenex*** — ancient Greek for **“feather/wing thief”** because of the tiny **quill knobs** on its bones where feathers attached.",
+          "The other two newly recognized cousins are *Velociraptor galtuul* (named after the Mongolian word for volcano) and *Velociraptor djadokhtari* — showing dinosaur variety was even bigger than scientists realized!"
+        ],
+        "source": "Source: ScienceDaily / American Museum of Natural History (Dec 29, 2026)"
+      },
+      {
+        "illustration": "iss-spacewalk",
+        "badge": "👨‍🚀 Space Station Repair",
+        "badge_color": "blue",
+        "title": "Astronauts Complete 6.5-Hour Spacewalk to Fix Cooling Pump",
+        "paragraphs": [
+          "On **December 29, 2026**, NASA astronaut **Anil Menon** and Canadian Space Agency astronaut **Joshua Kutryk** completed a **6-hour, 27-minute** spacewalk outside the International Space Station! They connected four fluid lines to install a spare pump module and moved the broken pump to storage.",
+          "Ground teams fired up the new pump and **cooling Loop B** is back to normal! It was the **289th spacewalk** supporting the station (Menon’s 8th and Kutryk’s 5th)."
+        ],
+        "source": "Source: NASA Space Station Blog (Dec 29, 2026)"
+      }
+    ]
+  },
+  "us_news": {
+    "icon": "🇺🇸",
+    "nav_label": "🇺🇸 US News",
+    "title": "US News: Kindness Across America",
+    "subtitle": "Kids helping communities, healthier lunches, and a runaway cookie",
+    "stories": [
+      {
+        "illustration": "fundraiser-jar",
+        "badge": "Kid Heroes",
+        "badge_color": "blue",
+        "title": "5th Graders Raise $4,500+ for Their Teacher’s Family",
+        "paragraphs": [
+          "Three thoughtful fifth graders teamed up to raise more than **$4,500** to support their teacher after her husband was diagnosed with brain cancer. It’s a big reminder that even kids can make a huge difference when they work together."
+        ]
+      },
+      {
+        "illustration": "healthy-lunch",
+        "badge": "Health Win",
+        "badge_color": "teal",
+        "title": "Food Allergies in Kids Drop 31%",
+        "paragraphs": [
+          "A big study following **7,200 children** found that food allergies fell by **31% by age 6** after doctors changed advice on introducing foods like peanuts earlier to babies. More kids can now enjoy meals and school snacks safely!"
+        ]
+      },
+      {
+        "illustration": "gingerbread-run",
+        "badge": "Just for Fun",
+        "badge_color": "coral",
+        "title": "The Runaway Gingerbread Man Writes Back!",
+        "paragraphs": [
+          "After a classroom’s paper Gingerbread Man “escaped” before the holidays, dozens of friendly letters started arriving from all over showing the fun places he’d supposedly visited — turning a classroom story into a giant adventure."
+        ]
+      }
+    ],
+    "callout": {
+      "label": "💬 Think About It:",
+      "text": "If you could team up with two friends to help someone in your school or neighborhood, what project would you try?"
+    }
+  },
+  "science": {
+    "icon": "🔬",
+    "nav_label": "🔬 Science",
+    "title": "Science Lab: Nature’s Inventions & Ancient Stars",
+    "subtitle": "How plants, animals, and space telescopes amazed scientists in 2026",
+    "stories": [
+      {
+        "illustration": "venus-robot",
+        "badge": "Soft Robotics",
+        "badge_color": "purple",
+        "title": "Venus Flytrap Plants Inspire Bendy Robots",
+        "paragraphs": [
+          "A Venus flytrap can snap shut in **less than a second** by shifting its cell walls! Scientists studied this speedy trick in 2026 to help design soft, flexible robots that move fast right when needed."
+        ]
+      },
+      {
+        "illustration": "super-animals",
+        "badge": "Super Animals",
+        "badge_color": "green",
+        "title": "Sharks, Volcano Mice & Smart Slime",
+        "paragraphs": [
+          "Researchers uncovered cool nature superpowers this year: **Greenland sharks** keep healthy eyesight for centuries in deep, dark water; tiny **Andean mice** live high on volcanoes with thin air; and **snails** tune their slime from sticky to slippery!"
+        ]
+      },
+      {
+        "illustration": "webb-telescope",
+        "badge": "Deep Space",
+        "badge_color": "blue",
+        "title": "Webb Telescope Spots “Baby Universe” Stars",
+        "paragraphs": [
+          "NASA’s James Webb Space Telescope may have spotted some of the **very first stars ever born** inside a small galaxy called Hebe — shining back when the universe was only about **3%** of its age today."
+        ]
+      }
+    ]
+  },
+  "world_news": {
+    "icon": "🌍",
+    "nav_label": "🌍 World News",
+    "title": "World News: India & UK Editions",
+    "subtitle": "Celebrating brave kids, greener rivers, and bouncing-back wildlife",
+    "editions": [
+      {
+        "key": "india",
+        "flag": "🇮🇳",
+        "title": "India Edition",
+        "illustration": "india-awards-bikes",
+        "stories": [
+          {
+            "title": "🏅 22 Young Champions Honored with National Awards",
+            "text": "On December 26, 2026, President Droupadi Murmu presented the **Pradhan Mantri Rashtriya Bal Puraskar** to **22 inspiring children** from across India for extraordinary bravery, arts, culture, and helping others."
+          },
+          {
+            "title": "🚲 57 Girl Students Receive Bicycles for School",
+            "text": "On December 30 in Delhi, **57 girl students** received brand-new bicycles under the *Vidya Vahini* program — making their trip to school faster, safer, and easier every morning."
+          }
+        ]
+      },
+      {
+        "key": "uk",
+        "flag": "🇬🇧",
+        "title": "UK Edition: Wildlife & Youth Positivity",
+        "illustration": "uk-wildlife",
+        "stories": [
+          {
+            "title": "🐾 Wildlife Comeback: Water Voles, Choughs & Puffins!",
+            "text": "Nature is bouncing back in Britain! River surveys in Cambridgeshire found **water voles** (the “Ratty” character from *The Wind in the Willows*) returning naturally to **70%** of sites. Cornwall welcomed **160 chough chicks** (up from 129 last year), Dorset spotted its **first puffling in 30 years**, and a rare northern damselfly was discovered at Brodie Castle in Scotland!"
+          },
+          {
+            "title": "🌱 Youth Positivity: Meals, Hope & Green Action",
+            "text": "More than **3 million children** in England can now receive free school meals under new rules launched in September 2026, while ending the two-child benefit limit in April is estimated to lift **450,000 kids** out of poverty. Meanwhile, young people across the UK are teaming up through youth-led groups to push for cleaner energy and greener jobs."
+          }
+        ]
+      }
+    ],
+    "callout": {
+      "label": "🌎 Good News Bonus:",
+      "text": "In Mauritius, the rare echo parakeet went from fewer than 20 birds in the 1990s to **more than 500** today — showing how protecting native plants helps wildlife recover!"
+    }
+  },
+  "word_of_week": {
+    "icon": "📖",
+    "nav_label": "📖 Word of the Week",
+    "title": "Word of the Week",
+    "subtitle": "Grow your super-reader vocabulary!",
+    "illustration": "word-storybook",
+    "part_of_speech": "Noun",
+    "word": "Serendipity",
+    "pronunciation": "🔊 sair-un-DIP-ih-tee",
+    "definition": "Finding something wonderful, lucky, or surprising by happy accident when you weren’t even looking for it!",
+    "details": [
+      {
+        "heading": "💡 Example Sentence",
+        "text": "“It was pure *serendipity* that I walked into the library right when my favorite author stopped by for a visit!”"
+      },
+      {
+        "heading": "📜 Cool Origin",
+        "text": "Invented in 1754 by writer Horace Walpole, inspired by an old fairy tale about three clever princes from *Serendip* (an old name for Sri Lanka) who kept making lucky discoveries."
+      },
+      {
+        "heading": "🎯 Mini Challenge",
+        "text": "Try using the word *serendipity* once at dinner tonight when sharing something unexpectedly fun from your week!"
+      }
+    ]
+  },
+  "history": {
+    "icon": "🚀",
+    "nav_label": "🚀 This Day in History",
+    "title": "This Day in History: Edwin Hubble",
+    "subtitle": "The day the universe suddenly became WAY bigger",
+    "illustration": "hubble-observatory",
+    "stamp_prefix": "🔭 DEC 30,",
+    "year": "1924",
+    "headline": "We Aren’t the Only Galaxy!",
+    "paragraphs": [
+      "Before 1924, most astronomers thought our **Milky Way** was the entire universe. On December 30, 1924, American astronomer **Edwin Hubble** shared his breakthrough research on the blurry spiral called **Andromeda (M31)**.",
+      "Using the giant telescope at Mount Wilson Observatory, Hubble photographed special blinking stars called **Cepheids** to measure how far away Andromeda really was. It turned out Andromeda wasn’t a nearby cloud inside our Milky Way — it was a **whole separate galaxy** packed with billions of stars!"
+    ],
+    "callout": {
+      "label": "✨ Mind-Blowing Space Fact:",
+      "text": "Hubble first estimated Andromeda was about **930,000 light-years** away. With newer telescopes today, scientists know it’s actually around **2.5 million light-years** away! Just five years later, in 1929, Hubble discovered that the entire universe is expanding."
+    }
+  },
+  "weather": {
+    "icon": "🌦️",
+    "nav_label": "🌦️ Weather",
+    "title": "San Ramon Weather",
+    "subtitle": "Wed, Dec 30, 2026",
+    "illustration": "weather-rainy-hills",
+    "location_label": "Today in San Ramon, CA",
+    "emoji": "🌧️",
+    "temp_main": "55°F",
+    "temp_details": "Low: 48°F • Eve: 50°F",
+    "conditions": [
+      "Rainy & Breezy • 80% rain",
+      "Winds 18 mph SW"
+    ],
+    "note": {
+      "label": "⚠️ Storm Watch:",
+      "text": "Contra Costa County is under a Bay Area **Flood Watch through Jan 2, 2027**. Watch out for big puddles!"
+    },
+    "how_it_feels": {
+      "label": "🧥 How it feels:",
+      "text": "It’s chilly, wet, and breezy outside — it feels closer to **46°F** in the wind! Wear a warm waterproof jacket, a cozy sweater or layers, and rain boots (plus bring an umbrella) before heading out."
+    }
+  }
+}

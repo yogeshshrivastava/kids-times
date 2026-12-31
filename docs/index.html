@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Times — Wednesday, December 30, 2026</title>
+  <style>
+    :root {
+      --bg: #fffaf0;
+      --paper: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --accent-blue: #2563eb;
+      --accent-teal: #0d9488;
+      --accent-coral: #ea580c;
+      --accent-purple: #7c3aed;
+      --accent-green: #16a34a;
+      --accent-gold: #ca8a04;
+      --accent-indigo: #4338ca;
+      --soft-blue: #eff6ff;
+      --soft-teal: #f0fdfa;
+      --soft-coral: #fff7ed;
+      --soft-purple: #f5f3ff;
+      --soft-green: #f0fdf4;
+      --soft-gold: #fefce8;
+      --soft-indigo: #eef2ff;
+      --border: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Masthead */
+    .masthead {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 55%, #16a34a 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .edition-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .masthead h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .tagline {
+      font-size: 1.08rem;
+      font-weight: 500;
+      opacity: 0.95;
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 12px;
+      opacity: 0.95;
+    }
+
+    /* Sticky Quick Nav */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+
+    .nav-bar a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .nav-bar a:hover {
+      background: var(--soft-blue);
+      color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    /* Main Content + Right Weather Sidebar */
+    .main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .main-column {
+      min-width: 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      min-width: 0;
+    }
+
+    /* Sections */
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 84px;
+    }
+
+    .sidebar .section {
+      padding: 20px;
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .section-icon {
+      font-size: 1.8rem;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.48rem;
+      line-height: 1.15;
+    }
+
+    .sidebar .section-header h2 {
+      font-size: 1.24rem;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Color themes */
+    .theme-indigo .section-icon { background: var(--soft-indigo); }
+    .theme-indigo .section-header h2 { color: var(--accent-indigo); }
+
+    .theme-blue .section-icon { background: var(--soft-blue); }
+    .theme-blue .section-header h2 { color: var(--accent-blue); }
+
+    .theme-teal .section-icon { background: var(--soft-teal); }
+    .theme-teal .section-header h2 { color: var(--accent-teal); }
+
+    .theme-purple .section-icon { background: var(--soft-purple); }
+    .theme-purple .section-header h2 { color: var(--accent-purple); }
+
+    .theme-green .section-icon { background: var(--soft-green); }
+    .theme-green .section-header h2 { color: var(--accent-green); }
+
+    .theme-gold .section-icon { background: var(--soft-gold); }
+    .theme-gold .section-header h2 { color: var(--accent-gold); }
+
+    .theme-coral .section-icon { background: var(--soft-coral); }
+    .theme-coral .section-header h2 { color: var(--accent-coral); }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-featured {
+      border: 2px solid #c7d2fe;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .card-art {
+      width: 100%;
+      line-height: 0;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+    }
+
+    .card-art svg {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .card-featured h3 {
+      font-size: 1.24rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .card p + p {
+      margin-top: 8px;
+    }
+
+    .source-tag {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .badge-indigo { background: #e0e7ff; color: #3730a3; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-purple { background: #ede9fe; color: #6d28d9; }
+    .badge-coral { background: #ffedd5; color: #c2410c; }
+    .badge-teal { background: #ccfbf1; color: #0f766e; }
+    .badge-gold { background: #fef9c3; color: #a16207; }
+
+    /* Sidebar Weather Layout */
+    .weather-art {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid #99f6e4;
+      line-height: 0;
+    }
+
+    .weather-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .weather-today {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .weather-location {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .weather-big {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0;
+    }
+
+    .weather-emoji {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .temp-main {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .weather-temp-details {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .weather-conditions {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .weather-note {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-top: 10px;
+    }
+
+    .feels-box {
+      background: var(--soft-teal);
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px 15px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+
+    .feels-box strong {
+      color: #0f766e;
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-top: 14px;
+      font-size: 0.93rem;
+    }
+
+    .callout-blue {
+      background: var(--soft-blue);
+      border-left: 5px solid var(--accent-blue);
+    }
+
+    .callout-coral {
+      background: var(--soft-coral);
+      border-left: 5px solid var(--accent-coral);
+    }
+
+    .callout-green {
+      background: var(--soft-green);
+      border-left: 5px solid var(--accent-green);
+    }
+
+    /* World Edition Subheadings */
+    .edition-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .edition-india {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+      border-top: 5px solid #ea580c;
+    }
+
+    .edition-uk {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      border-top: 5px solid #16a34a;
+    }
+
+    .edition-art {
+      width: 100%;
+      line-height: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edition-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .edition-content {
+      padding: 18px 20px;
+    }
+
+    .edition-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.24rem;
+      margin-bottom: 10px;
+    }
+
+    .story-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .story-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .story-item p {
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    /* Word of the Week */
+    .word-card {
+      background: linear-gradient(135deg, #fefce8 0%, #fff7ed 100%);
+      border: 2px solid #fde047;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .word-art {
+      max-width: 340px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #fde68a;
+      line-height: 0;
+    }
+
+    .word-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .word-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #854d0e;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .word-pron {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #a16207;
+      margin: 4px 0 12px;
+    }
+
+    .word-pos {
+      display: inline-block;
+      background: #fef08a;
+      color: #713f12;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .word-def {
+      font-size: 1.1rem;
+      font-weight: 600;
+      max-width: 660px;
+      margin: 0 auto 16px;
+      color: var(--ink);
+    }
+
+    .word-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 14px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .word-mini {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid #fde68a;
+      font-size: 0.92rem;
+    }
+
+    .word-mini p {
+      margin-top: 4px;
+    }
+
+    /* History Timeline Highlight */
+    .history-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .history-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-art {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #fed7aa;
+      line-height: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .history-art svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .year-stamp {
+      background: linear-gradient(135deg, #ea580c 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .year-stamp .year {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+    }
+
+    .history-headline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      color: var(--accent-coral);
+    }
+
+    .history-copy p {
+      margin-bottom: 10px;
+    }
+
+    /* Fun Footer */
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-top: 14px;
+    }
+
+    .footer .stars {
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      margin-top: 4px;
+    }
+
+    .footer-archive {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .footer-archive a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft-blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .footer-archive a:hover {
+      background: #dbeafe;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-bar {
+        border-radius: 16px;
+        position: static;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .nav-bar, .footer-archive {
+        display: none;
+      }
+      .main-layout {
+        grid-template-columns: 1fr 260px;
+      }
+      .sidebar {
+        position: static;
+      }
+      .section, .masthead {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="edition-pill">✨ Special Illustrated Winter Edition • Vol. 2</div>
+      <h1>Kids Times</h1>
+      <p class="tagline">Curious stories, bright science, happy news from around the world, dinosaurs, and spacewalks — written just for kids!</p>
+      <div class="meta-bar">
+        <span>📅 Wednesday, December 30, 2026</span>
+        <span>📍 San Ramon, California</span>
+        <span>🎨 Illustrated &amp; 100% Offline-Ready</span>
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="nav-bar" aria-label="Newspaper sections">
+      <a href="#top-stories">🌟 Top Stories</a>
+      <a href="#us-news">🇺🇸 US News</a>
+      <a href="#science">🔬 Science</a>
+      <a href="#world-news">🌍 World News</a>
+      <a href="#word-of-week">📖 Word of the Week</a>
+      <a href="#history">🚀 This Day in History</a>
+      <a href="#weather">🌦️ Weather</a>
+    </nav>
+
+    <!-- MAIN TWO-COLUMN LAYOUT -->
+    <div class="main-layout">
+      <!-- MAIN NEWS COLUMN -->
+      <main class="main-column">
+        <section id="top-stories" class="section theme-indigo">
+          <div class="section-header">
+            <div class="section-icon">🌟</div>
+            <div>
+              <h2>Top Stories: Dinosaurs &amp; Spacewalk!</h2>
+              <div class="section-sub">Two big breakthroughs making headlines on December 29, 2026</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card card-featured">
+              <div class="card-art">
+                <svg width="400" height="200" preserveAspectRatio="xMidYMid meet" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of the feathered dinosaur Pterolestes fenex in the Gobi Desert">
+                  <defs>
+                    <linearGradient id="dinoSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fde68a"/>
+                      <stop offset="65%" stop-color="#fdba74"/>
+                      <stop offset="100%" stop-color="#fb923c"/>
+                    </linearGradient>
+                    <linearGradient id="dinoGround" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#d97706"/>
+                      <stop offset="100%" stop-color="#92400e"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="200" fill="url(#dinoSky)"/>
+                  <circle cx="320" cy="52" r="28" fill="#fef08a" opacity="0.9"/>
+                  <polygon points="40,145 110,68 180,145" fill="#b45309" opacity="0.45"/>
+                  <path d="M104,76 Q110,60 116,76" fill="#fef3c7" opacity="0.6"/>
+                  <path d="M0,145 Q90,122 190,140 T400,136 L400,200 L0,200 Z" fill="url(#dinoGround)"/>
+                  <g transform="translate(82,36)">
+                    <path d="M135,98 Q185,95 232,76" stroke="#1e293b" stroke-width="10" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="232" cy="74" rx="22" ry="9" transform="rotate(-18 232 74)" fill="#0d9488"/>
+                    <ellipse cx="222" cy="79" rx="18" ry="7" transform="rotate(-18 222 79)" fill="#14b8a6"/>
+                    <ellipse cx="115" cy="95" rx="40" ry="22" transform="rotate(-8 115 95)" fill="#0f766e"/>
+                    <path d="M100,90 Q120,56 155,72 Q145,98 115,104 Z" fill="#f59e0b"/>
+                    <path d="M112,88 L145,74 M115,94 L148,82 M112,100 L140,91" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M88,88 Q68,66 56,48" stroke="#0f766e" stroke-width="16" stroke-linecap="round" fill="none"/>
+                    <path d="M62,40 L18,46 Q14,56 26,60 L66,58 Z" fill="#0d9488"/>
+                    <path d="M56,38 L74,22 L68,40 L84,30 L72,46" fill="#ea580c"/>
+                    <circle cx="48" cy="46" r="4" fill="#fef08a"/>
+                    <circle cx="49" cy="46" r="2" fill="#0f172a"/>
+                    <path d="M22,55 L46,56" stroke="#ffffff" stroke-width="2"/>
+                    <path d="M126,112 L134,136 L122,150" stroke="#0f766e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M106,114 L96,138 L86,150" stroke="#0f766e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M122,150 L108,150 Q103,144 108,139" stroke="#fef3c7" stroke-width="3" fill="none"/>
+                  </g>
+                  <g transform="translate(26,120)">
+                    <ellipse cx="44" cy="48" rx="34" ry="20" fill="#fef3c7" opacity="0.9"/>
+                    <path d="M24,48 L64,48" stroke="#78350f" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="24" cy="44" r="5" fill="#78350f"/>
+                    <circle cx="24" cy="52" r="5" fill="#78350f"/>
+                    <circle cx="64" cy="44" r="5" fill="#78350f"/>
+                    <circle cx="64" cy="52" r="5" fill="#78350f"/>
+                  </g>
+                  <rect x="12" y="12" width="126" height="24" rx="12" fill="rgba(255,255,255,0.88)"/>
+                  <text x="75" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#9a3412" font-family="sans-serif">Pterolestes fenex</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-indigo">🦖 Fossil Discovery</span>
+                <h3>Hidden Dinosaur Cousins Were Hiding as Velociraptors!</h3>
+                <p>Scientists using a clever new computer method to study fossil skulls in Mongolia’s Gobi Desert found that dinosaurs once labeled as one species (<em>Velociraptor mongoliensis</em>) were actually <strong>four distinct species</strong>! One brand-new genus and species is named <strong><em>Pterolestes fenex</em></strong> — ancient Greek for <strong>“feather/wing thief”</strong> because of the tiny <strong>quill knobs</strong> on its bones where feathers attached.</p>
+                <p>The other two newly recognized cousins are <em>Velociraptor galtuul</em> (named after the Mongolian word for volcano) and <em>Velociraptor djadokhtari</em> — showing dinosaur variety was even bigger than scientists realized!</p>
+                <div class="source-tag">Source: ScienceDaily / American Museum of Natural History (Dec 29, 2026)</div>
+              </div>
+            </article>
+
+            <article class="card card-featured">
+              <div class="card-art">
+                <svg width="400" height="200" preserveAspectRatio="xMidYMid meet" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of two astronauts completing a spacewalk repair outside the International Space Station">
+                  <defs>
+                    <linearGradient id="spaceBg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0f172a"/>
+                      <stop offset="60%" stop-color="#1e1b4b"/>
+                      <stop offset="100%" stop-color="#1d4ed8"/>
+                    </linearGradient>
+                    <radialGradient id="earthGlow" cx="50%" cy="100%" r="70%">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="60%" stop-color="#0284c7"/>
+                      <stop offset="100%" stop-color="#0c4a6e"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="200" fill="url(#spaceBg)"/>
+                  <g fill="#fef9c3">
+                    <circle cx="32" cy="28" r="2"/><circle cx="78" cy="54" r="1.4"/><circle cx="140" cy="22" r="1.8"/>
+                    <circle cx="242" cy="30" r="2.2"/><circle cx="305" cy="48" r="1.5"/><circle cx="362" cy="25" r="2"/>
+                    <circle cx="350" cy="84" r="1.6"/><circle cx="52" cy="96" r="1.5"/><circle cx="195" cy="44" r="1.2"/>
+                  </g>
+                  <ellipse cx="200" cy="250" rx="280" ry="105" fill="url(#earthGlow)"/>
+                  <path d="M55,190 Q105,172 150,185 Q185,170 220,182 Q280,168 345,190" stroke="#bae6fd" stroke-width="5" fill="none" opacity="0.5"/>
+                  <ellipse cx="135" cy="182" rx="34" ry="10" fill="#22c55e" opacity="0.55"/>
+                  <ellipse cx="275" cy="176" rx="28" ry="8" fill="#22c55e" opacity="0.5"/>
+                  <g transform="translate(86,50)">
+                    <rect x="0" y="0" width="24" height="58" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+                    <line x1="12" y1="0" x2="12" y2="58" stroke="#92400e" stroke-width="1"/>
+                    <rect x="30" y="0" width="24" height="58" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+                    <line x1="42" y1="0" x2="42" y2="58" stroke="#92400e" stroke-width="1"/>
+                    <rect x="54" y="24" width="120" height="12" rx="3" fill="#cbd5e1"/>
+                    <rect x="92" y="14" width="44" height="32" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="104" y="22" width="20" height="16" rx="3" fill="#38bdf8"/>
+                    <rect x="174" y="0" width="24" height="58" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+                    <line x1="186" y1="0" x2="186" y2="58" stroke="#92400e" stroke-width="1"/>
+                    <rect x="204" y="0" width="24" height="58" rx="3" fill="#f59e0b" stroke="#fef3c7" stroke-width="1"/>
+                    <line x1="216" y1="0" x2="216" y2="58" stroke="#92400e" stroke-width="1"/>
+                  </g>
+                  <path d="M180,96 Q155,126 116,120" stroke="#fef08a" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                  <path d="M220,96 Q248,124 282,116" stroke="#fef08a" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+                  <g transform="translate(86,98)">
+                    <rect x="4" y="20" width="24" height="28" rx="8" fill="#f8fafc"/>
+                    <circle cx="16" cy="12" r="11" fill="#f8fafc"/>
+                    <circle cx="16" cy="12" r="7" fill="#38bdf8"/>
+                    <rect x="10" y="26" width="12" height="7" rx="2" fill="#ef4444"/>
+                    <rect x="24" y="24" width="12" height="6" rx="3" fill="#e2e8f0" transform="rotate(-18 24 24)"/>
+                    <rect x="5" y="44" width="8" height="16" rx="4" fill="#e2e8f0"/>
+                    <rect x="18" y="44" width="8" height="16" rx="4" fill="#e2e8f0"/>
+                  </g>
+                  <g transform="translate(268,94)">
+                    <rect x="4" y="20" width="24" height="28" rx="8" fill="#f8fafc"/>
+                    <circle cx="16" cy="12" r="11" fill="#f8fafc"/>
+                    <circle cx="16" cy="12" r="7" fill="#0ea5e9"/>
+                    <rect x="10" y="26" width="12" height="7" rx="2" fill="#2563eb"/>
+                    <rect x="-6" y="26" width="12" height="6" rx="3" fill="#e2e8f0" transform="rotate(14 -6 26)"/>
+                    <rect x="5" y="44" width="8" height="16" rx="4" fill="#e2e8f0"/>
+                    <rect x="18" y="44" width="8" height="16" rx="4" fill="#e2e8f0"/>
+                  </g>
+                  <rect x="12" y="12" width="124" height="24" rx="12" fill="rgba(255,255,255,0.9)"/>
+                  <text x="74" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a" font-family="sans-serif">Spacewalk #289</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-blue">👨‍🚀 Space Station Repair</span>
+                <h3>Astronauts Complete 6.5-Hour Spacewalk to Fix Cooling Pump</h3>
+                <p>On <strong>December 29, 2026</strong>, NASA astronaut <strong>Anil Menon</strong> and Canadian Space Agency astronaut <strong>Joshua Kutryk</strong> completed a <strong>6-hour, 27-minute</strong> spacewalk outside the International Space Station! They connected four fluid lines to install a spare pump module and moved the broken pump to storage.</p>
+                <p>Ground teams fired up the new pump and <strong>cooling Loop B</strong> is back to normal! It was the <strong>289th spacewalk</strong> supporting the station (Menon’s 8th and Kutryk’s 5th).</p>
+                <div class="source-tag">Source: NASA Space Station Blog (Dec 29, 2026)</div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="us-news" class="section theme-blue">
+          <div class="section-header">
+            <div class="section-icon">🇺🇸</div>
+            <div>
+              <h2>US News: Kindness Across America</h2>
+              <div class="section-sub">Kids helping communities, healthier lunches, and a runaway cookie</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-art">
+                <svg width="320" height="150" preserveAspectRatio="xMidYMid meet" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a fundraising jar full of golden coins and hearts">
+                  <rect width="320" height="150" fill="#eff6ff"/>
+                  <circle cx="70" cy="40" r="18" fill="#dbeafe"/>
+                  <circle cx="260" cy="36" r="24" fill="#dbeafe"/>
+                  <rect x="115" y="42" width="90" height="90" rx="20" fill="#bfdbfe" stroke="#2563eb" stroke-width="4"/>
+                  <rect x="128" y="30" width="64" height="14" rx="5" fill="#1d4ed8"/>
+                  <circle cx="140" cy="112" r="11" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                  <circle cx="164" cy="114" r="11" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                  <circle cx="182" cy="108" r="10" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                  <circle cx="152" cy="96" r="10" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                  <circle cx="174" cy="94" r="10" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                  <circle cx="160" cy="16" r="10" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                  <text x="160" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e" font-family="sans-serif">$</text>
+                  <path d="M90,82 C90,74 78,72 78,81 C78,88 90,94 90,98 C90,94 102,88 102,81 C102,72 90,74 90,82 Z" fill="#ec4899"/>
+                  <polygon points="232,56 235,64 244,64 237,69 240,78 232,72 224,78 227,69 220,64 229,64" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                  <rect x="132" y="64" width="56" height="20" rx="6" fill="#ffffff"/>
+                  <text x="160" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8" font-family="sans-serif">$4,500+</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-blue">Kid Heroes</span>
+                <h3>5th Graders Raise $4,500+ for Their Teacher’s Family</h3>
+                <p>Three thoughtful fifth graders teamed up to raise more than <strong>$4,500</strong> to support their teacher after her husband was diagnosed with brain cancer. It’s a big reminder that even kids can make a huge difference when they work together.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-art">
+                <svg width="320" height="150" preserveAspectRatio="xMidYMid meet" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a colorful healthy lunch plate with a green shield">
+                  <rect width="320" height="150" fill="#f0fdfa"/>
+                  <circle cx="160" cy="78" r="54" fill="#ffffff" stroke="#0d9488" stroke-width="5"/>
+                  <circle cx="160" cy="78" r="42" fill="#ccfbf1"/>
+                  <circle cx="144" cy="72" r="14" fill="#ef4444"/>
+                  <path d="M144,58 Q150,48 158,52" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="178" cy="86" rx="14" ry="10" fill="#d97706"/>
+                  <circle cx="174" cy="64" r="9" fill="#22c55e"/>
+                  <circle cx="182" cy="62" r="7" fill="#16a34a"/>
+                  <g transform="translate(215,24)">
+                    <path d="M22,4 L40,12 V28 Q40,44 22,52 Q4,44 4,28 V12 Z" fill="#16a34a" stroke="#dcfce7" stroke-width="3"/>
+                    <path d="M14,28 L20,34 L32,20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  </g>
+                  <rect x="20" y="22" width="70" height="24" rx="12" fill="#0d9488"/>
+                  <text x="55" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" font-family="sans-serif">-31%!</text>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-teal">Health Win</span>
+                <h3>Food Allergies in Kids Drop 31%</h3>
+                <p>A big study following <strong>7,200 children</strong> found that food allergies fell by <strong>31% by age 6</strong> after doctors changed advice on introducing foods like peanuts earlier to babies. More kids can now enjoy meals and school snacks safely!</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-art">
+                <svg width="320" height="150" preserveAspectRatio="xMidYMid meet" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a cheerful gingerbread man running near postcards">
+                  <rect width="320" height="150" fill="#fff7ed"/>
+                  <path d="M20,115 Q80,55 150,95 T280,55" stroke="#ea580c" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+                  <g transform="translate(30,28) rotate(-10)">
+                    <rect width="58" height="38" rx="5" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+                    <rect x="40" y="6" width="12" height="12" fill="#ea580c"/>
+                    <line x1="8" y1="22" x2="34" y2="22" stroke="#cbd5e1" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(226,80) rotate(8)">
+                    <rect width="62" height="40" rx="5" fill="#ffffff" stroke="#fdba74" stroke-width="2"/>
+                    <rect x="43" y="6" width="12" height="12" fill="#0ea5e9"/>
+                    <line x1="8" y1="24" x2="36" y2="24" stroke="#cbd5e1" stroke-width="3"/>
+                  </g>
+                  <g transform="translate(124,26) rotate(8)">
+                    <circle cx="36" cy="24" r="18" fill="#b45309"/>
+                    <circle cx="30" cy="20" r="2.8" fill="#ffffff"/>
+                    <circle cx="42" cy="20" r="2.8" fill="#ffffff"/>
+                    <path d="M28,30 Q36,38 44,30" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <rect x="20" y="42" width="32" height="36" rx="12" fill="#b45309"/>
+                    <circle cx="36" cy="54" r="3.5" fill="#ef4444"/>
+                    <circle cx="36" cy="66" r="3.5" fill="#22c55e"/>
+                    <line x1="20" y1="48" x2="4" y2="38" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="52" y1="48" x2="68" y2="34" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="26" y1="78" x2="14" y2="96" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="46" y1="78" x2="60" y2="92" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-coral">Just for Fun</span>
+                <h3>The Runaway Gingerbread Man Writes Back!</h3>
+                <p>After a classroom’s paper Gingerbread Man “escaped” before the holidays, dozens of friendly letters started arriving from all over showing the fun places he’d supposedly visited — turning a classroom story into a giant adventure.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="callout callout-blue">
+            <strong>💬 Think About It:</strong> If you could team up with two friends to help someone in your school or neighborhood, what project would you try?
+          </div>
+        </section>
+        <section id="science" class="section theme-purple">
+          <div class="section-header">
+            <div class="section-icon">🔬</div>
+            <div>
+              <h2>Science Lab: Nature’s Inventions &amp; Ancient Stars</h2>
+              <div class="section-sub">How plants, animals, and space telescopes amazed scientists in 2026</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <article class="card">
+              <div class="card-art">
+                <svg width="320" height="150" preserveAspectRatio="xMidYMid meet" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a Venus flytrap next to a soft robotic gripper">
+                  <rect width="320" height="150" fill="#f5f3ff"/>
+                  <path d="M96,136 Q94,95 98,74" stroke="#16a34a" stroke-width="8" stroke-linecap="round" fill="none"/>
+                  <path d="M62,68 Q96,26 130,68 Z" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+                  <path d="M68,68 Q96,52 124,68 Z" fill="#f43f5e"/>
+                  <path d="M72,54 L76,66 M84,48 L86,62 M108,48 L106,62 M120,54 L116,66" stroke="#dcfce7" stroke-width="2.5"/>
+                  <path d="M142,74 L176,74 M168,65 L178,74 L168,83" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <rect x="206" y="102" width="44" height="32" rx="8" fill="#6366f1"/>
+                  <circle cx="218" cy="116" r="4" fill="#fef08a"/>
+                  <circle cx="238" cy="116" r="4" fill="#fef08a"/>
+                  <path d="M214,102 Q196,68 214,48" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  <path d="M242,102 Q260,68 242,48" stroke="#8b5cf6" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  <circle cx="228" cy="54" r="7" fill="#38bdf8"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-purple">Soft Robotics</span>
+                <h3>Venus Flytrap Plants Inspire Bendy Robots</h3>
+                <p>A Venus flytrap can snap shut in <strong>less than a second</strong> by shifting its cell walls! Scientists studied this speedy trick in 2026 to help design soft, flexible robots that move fast right when needed.</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-art">
+                <svg width="320" height="150" preserveAspectRatio="xMidYMid meet" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a Greenland shark, Andean mouse, and snail">
+                  <rect width="320" height="150" fill="#dcfce7"/>
+                  <rect x="0" y="84" width="320" height="66" fill="#0284c7"/>
+                  <ellipse cx="105" cy="118" rx="44" ry="15" fill="#475569"/>
+                  <polygon points="105,103 120,88 124,104" fill="#334155"/>
+                  <polygon points="62,118 42,104 46,132" fill="#334155"/>
+                  <circle cx="136" cy="114" r="3" fill="#fef08a"/>
+                  <polygon points="150,84 205,28 260,84" fill="#64748b"/>
+                  <polygon points="193,40 205,28 217,40" fill="#f8fafc"/>
+                  <circle cx="205" cy="24" r="7" fill="#a8a29e"/>
+                  <circle cx="199" cy="18" r="4" fill="#d6d3d1"/>
+                  <circle cx="211" cy="18" r="4" fill="#d6d3d1"/>
+                  <path d="M222,126 L266,126" stroke="#bae6fd" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                  <ellipse cx="256" cy="119" rx="16" ry="7" fill="#fbbf24"/>
+                  <circle cx="246" cy="110" r="11" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-green">Super Animals</span>
+                <h3>Sharks, Volcano Mice &amp; Smart Slime</h3>
+                <p>Researchers uncovered cool nature superpowers this year: <strong>Greenland sharks</strong> keep healthy eyesight for centuries in deep, dark water; tiny <strong>Andean mice</strong> live high on volcanoes with thin air; and <strong>snails</strong> tune their slime from sticky to slippery!</p>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-art">
+                <svg width="320" height="150" preserveAspectRatio="xMidYMid meet" viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of the golden James Webb Space Telescope mirror in deep space">
+                  <rect width="320" height="150" fill="#0f172a"/>
+                  <g fill="#fef9c3">
+                    <circle cx="40" cy="30" r="2"/><circle cx="80" cy="60" r="1.4"/><circle cx="265" cy="32" r="2.2"/>
+                    <circle cx="288" cy="70" r="1.8"/><circle cx="240" cy="108" r="1.6"/><circle cx="48" cy="114" r="1.8"/>
+                  </g>
+                  <polygon points="90,112 160,96 230,112 160,128" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2"/>
+                  <g transform="translate(160,64)" fill="#facc15" stroke="#92400e" stroke-width="1.5">
+                    <polygon points="0,-24 12,-17 12,-3 0,4 -12,-3 -12,-17"/>
+                    <polygon points="-24,-10 -12,-3 -12,11 -24,18 -36,11 -36,-3"/>
+                    <polygon points="24,-10 36,-3 36,11 24,18 12,11 12,-3"/>
+                    <polygon points="0,4 12,11 12,25 0,32 -12,25 -12,11"/>
+                    <circle cx="0" cy="4" r="5" fill="#0f172a"/>
+                  </g>
+                  <g transform="translate(262,46)">
+                    <circle cx="0" cy="0" r="16" fill="#a855f7" opacity="0.35"/>
+                    <path d="M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3 Z" fill="#fef08a"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="card-body">
+                <span class="badge badge-blue">Deep Space</span>
+                <h3>Webb Telescope Spots “Baby Universe” Stars</h3>
+                <p>NASA’s James Webb Space Telescope may have spotted some of the <strong>very first stars ever born</strong> inside a small galaxy called Hebe — shining back when the universe was only about <strong>3%</strong> of its age today.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="world-news" class="section theme-green">
+          <div class="section-header">
+            <div class="section-icon">🌍</div>
+            <div>
+              <h2>World News: India &amp; UK Editions</h2>
+              <div class="section-sub">Celebrating brave kids, greener rivers, and bouncing-back wildlife</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="edition-box edition-india">
+              <div class="edition-art">
+                <svg width="380" height="135" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a gold award medal and a bicycle heading toward school in India">
+                  <rect width="380" height="135" fill="#fff7ed"/>
+                  <rect x="0" y="0" width="380" height="8" fill="#f97316"/>
+                  <rect x="0" y="8" width="380" height="8" fill="#ffffff"/>
+                  <rect x="0" y="16" width="380" height="8" fill="#16a34a"/>
+                  <g transform="translate(52,32)">
+                    <polygon points="18,0 32,0 44,34 30,34" fill="#ea580c"/>
+                    <polygon points="50,0 64,0 52,34 38,34" fill="#16a34a"/>
+                    <circle cx="41" cy="54" r="24" fill="#facc15" stroke="#ca8a04" stroke-width="4"/>
+                    <polygon points="41,38 45,48 56,48 47,55 50,65 41,59 32,65 35,55 26,48 37,48" fill="#ffffff" stroke="#ca8a04" stroke-width="1.5"/>
+                  </g>
+                  <g transform="translate(185,48)">
+                    <circle cx="24" cy="52" r="20" fill="none" stroke="#1e293b" stroke-width="5"/>
+                    <circle cx="104" cy="52" r="20" fill="none" stroke="#1e293b" stroke-width="5"/>
+                    <polyline points="24,52 54,24 88,24 104,52" fill="none" stroke="#0d9488" stroke-width="5" stroke-linejoin="round"/>
+                    <line x1="54" y1="24" x2="64" y2="52" stroke="#0d9488" stroke-width="5"/>
+                    <line x1="64" y1="52" x2="24" y2="52" stroke="#0d9488" stroke-width="4"/>
+                    <line x1="88" y1="24" x2="84" y2="10" stroke="#1e293b" stroke-width="4"/>
+                    <line x1="76" y1="10" x2="94" y2="10" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="44" y="16" width="18" height="6" rx="3" fill="#ea580c"/>
+                    <rect x="92" y="18" width="22" height="14" rx="3" fill="#f59e0b"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="edition-content">
+                <div class="edition-title">🇮🇳 <span>India Edition</span></div>
+
+                <div class="story-item">
+                  <h4>🏅 22 Young Champions Honored with National Awards</h4>
+                  <p>On December 26, 2026, President Droupadi Murmu presented the <strong>Pradhan Mantri Rashtriya Bal Puraskar</strong> to <strong>22 inspiring children</strong> from across India for extraordinary bravery, arts, culture, and helping others.</p>
+                </div>
+
+                <div class="story-item">
+                  <h4>🚲 57 Girl Students Receive Bicycles for School</h4>
+                  <p>On December 30 in Delhi, <strong>57 girl students</strong> received brand-new bicycles under the <em>Vidya Vahini</em> program — making their trip to school faster, safer, and easier every morning.</p>
+                </div>
+              </div>
+            </div>
+            <div class="edition-box edition-uk">
+              <div class="edition-art">
+                <svg width="380" height="135" preserveAspectRatio="xMidYMid meet" viewBox="0 0 380 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of UK wildlife comeback featuring a water vole by a river, a puffin, and a rainbow">
+                  <rect width="380" height="135" fill="#e0f2fe"/>
+                  <path d="M210,120 A70,70 0 0,1 350,120" fill="none" stroke="#ef4444" stroke-width="6"/>
+                  <path d="M218,120 A62,62 0 0,1 342,120" fill="none" stroke="#f59e0b" stroke-width="6"/>
+                  <path d="M226,120 A54,54 0 0,1 334,120" fill="none" stroke="#22c55e" stroke-width="6"/>
+                  <path d="M234,120 A46,46 0 0,1 326,120" fill="none" stroke="#3b82f6" stroke-width="6"/>
+                  <path d="M0,92 Q90,64 190,88 T380,84 L380,135 L0,135 Z" fill="#22c55e"/>
+                  <path d="M0,104 Q110,94 210,112 T380,106 L380,135 L0,135 Z" fill="#38bdf8"/>
+                  <g transform="translate(52,70)">
+                    <ellipse cx="32" cy="30" rx="22" ry="16" fill="#78350f"/>
+                    <circle cx="20" cy="18" r="6" fill="#78350f"/>
+                    <circle cx="42" cy="18" r="6" fill="#78350f"/>
+                    <circle cx="26" cy="27" r="2.5" fill="#0f172a"/>
+                    <circle cx="38" cy="27" r="2.5" fill="#0f172a"/>
+                    <circle cx="32" cy="33" r="3" fill="#f472b6"/>
+                  </g>
+                  <g transform="translate(152,58)">
+                    <ellipse cx="22" cy="32" rx="14" ry="18" fill="#1e293b"/>
+                    <ellipse cx="22" cy="34" rx="9" ry="13" fill="#ffffff"/>
+                    <circle cx="22" cy="15" r="10" fill="#1e293b"/>
+                    <circle cx="24" cy="16" r="7" fill="#ffffff"/>
+                    <circle cx="24" cy="14" r="2" fill="#0f172a"/>
+                    <polygon points="29,14 44,19 29,23" fill="#ea580c"/>
+                    <rect x="29" y="14" width="4" height="9" fill="#facc15"/>
+                  </g>
+                  <g transform="translate(300,32)">
+                    <rect x="-2" y="18" width="4" height="44" fill="#475569"/>
+                    <line x1="0" y1="18" x2="0" y2="-2" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="0" y1="18" x2="-16" y2="28" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="0" y1="18" x2="16" y2="28" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="0" cy="18" r="3.5" fill="#16a34a"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="edition-content">
+                <div class="edition-title">🇬🇧 <span>UK Edition: Wildlife &amp; Youth Positivity</span></div>
+
+                <div class="story-item">
+                  <h4>🐾 Wildlife Comeback: Water Voles, Choughs &amp; Puffins!</h4>
+                  <p>Nature is bouncing back in Britain! River surveys in Cambridgeshire found <strong>water voles</strong> (the “Ratty” character from <em>The Wind in the Willows</em>) returning naturally to <strong>70%</strong> of sites. Cornwall welcomed <strong>160 chough chicks</strong> (up from 129 last year), Dorset spotted its <strong>first puffling in 30 years</strong>, and a rare northern damselfly was discovered at Brodie Castle in Scotland!</p>
+                </div>
+
+                <div class="story-item">
+                  <h4>🌱 Youth Positivity: Meals, Hope &amp; Green Action</h4>
+                  <p>More than <strong>3 million children</strong> in England can now receive free school meals under new rules launched in September 2026, while ending the two-child benefit limit in April is estimated to lift <strong>450,000 kids</strong> out of poverty. Meanwhile, young people across the UK are teaming up through youth-led groups to push for cleaner energy and greener jobs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-green">
+            <strong>🌎 Good News Bonus:</strong> In Mauritius, the rare echo parakeet went from fewer than 20 birds in the 1990s to <strong>more than 500</strong> today — showing how protecting native plants helps wildlife recover!
+          </div>
+        </section>
+        <section id="word-of-week" class="section theme-gold">
+          <div class="section-header">
+            <div class="section-icon">📖</div>
+            <div>
+              <h2>Word of the Week</h2>
+              <div class="section-sub">Grow your super-reader vocabulary!</div>
+            </div>
+          </div>
+
+          <div class="word-card">
+            <div class="word-art">
+              <svg width="340" height="120" preserveAspectRatio="xMidYMid meet" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of an open storybook with sparkles and a golden lightbulb">
+                <rect width="340" height="120" fill="#fef9c3"/>
+                <path d="M90,94 Q130,82 170,96 Q210,82 250,94 L250,46 Q210,34 170,48 Q130,34 90,46 Z" fill="#ffffff" stroke="#ca8a04" stroke-width="3"/>
+                <line x1="170" y1="48" x2="170" y2="96" stroke="#ca8a04" stroke-width="2.5"/>
+                <line x1="106" y1="58" x2="154" y2="58" stroke="#fde047" stroke-width="3"/>
+                <line x1="106" y1="70" x2="152" y2="70" stroke="#fde68a" stroke-width="3"/>
+                <line x1="186" y1="58" x2="234" y2="58" stroke="#fde047" stroke-width="3"/>
+                <line x1="186" y1="70" x2="232" y2="70" stroke="#fde68a" stroke-width="3"/>
+                <circle cx="170" cy="24" r="14" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+                <path d="M122,16 L125,24 L133,27 L125,30 L122,38 L119,30 L111,27 L119,24 Z" fill="#f59e0b"/>
+                <polygon points="218,14 221,21 229,21 223,26 225,33 218,28 211,33 213,26 207,21 215,21" fill="#eab308"/>
+                <g transform="translate(56,66)" fill="#22c55e"><circle cx="-5" cy="-5" r="5.5"/><circle cx="5" cy="-5" r="5.5"/><circle cx="-5" cy="5" r="5.5"/><circle cx="5" cy="5" r="5.5"/><path d="M0,6 Q2,16 6,18" stroke="#15803d" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+                <g transform="translate(278,66)"><polygon points="0,12 14,-8 22,6" fill="#ea580c"/><circle cx="24" cy="-6" r="3" fill="#2563eb"/><circle cx="28" cy="4" r="2.5" fill="#16a34a"/><circle cx="16" cy="-12" r="2.5" fill="#ec4899"/></g>
+              </svg>
+            </div>
+            <div class="word-pos">Noun</div>
+            <div class="word-title">Serendipity</div>
+            <div class="word-pron">🔊 sair-un-DIP-ih-tee</div>
+            <p class="word-def">Finding something wonderful, lucky, or surprising by happy accident when you weren’t even looking for it!</p>
+
+            <div class="word-details">
+              <div class="word-mini">
+                <strong>💡 Example Sentence</strong>
+                <p>“It was pure <em>serendipity</em> that I walked into the library right when my favorite author stopped by for a visit!”</p>
+              </div>
+              <div class="word-mini">
+                <strong>📜 Cool Origin</strong>
+                <p>Invented in 1754 by writer Horace Walpole, inspired by an old fairy tale about three clever princes from <em>Serendip</em> (an old name for Sri Lanka) who kept making lucky discoveries.</p>
+              </div>
+              <div class="word-mini">
+                <strong>🎯 Mini Challenge</strong>
+                <p>Try using the word <em>serendipity</em> once at dinner tonight when sharing something unexpectedly fun from your week!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="history" class="section theme-coral">
+          <div class="section-header">
+            <div class="section-icon">🚀</div>
+            <div>
+              <h2>This Day in History: Edwin Hubble</h2>
+              <div class="section-sub">The day the universe suddenly became WAY bigger</div>
+            </div>
+          </div>
+
+          <div class="history-grid">
+            <div class="history-visual">
+              <div class="history-art">
+                <svg width="240" height="165" preserveAspectRatio="xMidYMid meet" viewBox="0 0 240 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of an observatory telescope looking at the Andromeda spiral galaxy">
+                  <defs>
+                    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1e1b4b"/>
+                      <stop offset="100%" stop-color="#4c1d95"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="240" height="165" fill="url(#nightSky)"/>
+                  <g fill="#fef9c3">
+                    <circle cx="28" cy="26" r="1.8"/><circle cx="72" cy="40" r="1.4"/><circle cx="198" cy="26" r="2"/>
+                    <circle cx="212" cy="64" r="1.5"/><circle cx="44" cy="78" r="1.5"/><circle cx="135" cy="18" r="1.4"/>
+                  </g>
+                  <g transform="translate(148,54) rotate(-20)">
+                    <ellipse cx="0" cy="0" rx="52" ry="18" fill="#a855f7" opacity="0.45"/>
+                    <ellipse cx="0" cy="0" rx="34" ry="11" fill="#c084fc" opacity="0.65"/>
+                    <ellipse cx="0" cy="0" rx="16" ry="7" fill="#fef08a" opacity="0.95"/>
+                    <circle cx="-28" cy="-4" r="2" fill="#e9d5ff"/>
+                    <circle cx="30" cy="5" r="2.2" fill="#e9d5ff"/>
+                  </g>
+                  <path d="M0,136 Q120,118 240,136 L240,165 L0,165 Z" fill="#1e293b"/>
+                  <g transform="translate(46,84)">
+                    <path d="M0,56 V32 A30,30 0 0,1 60,32 V56 Z" fill="#f1f5f9"/>
+                    <line x1="42" y1="18" x2="72" y2="-4" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+                    <rect x="22" y="34" width="16" height="22" fill="#334155"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="year-stamp">
+                <span>🔭 DEC 30,</span>
+                <span class="year">1924</span>
+              </div>
+            </div>
+
+            <div class="history-copy">
+              <h3 class="history-headline">We Aren’t the Only Galaxy!</h3>
+              <p>Before 1924, most astronomers thought our <strong>Milky Way</strong> was the entire universe. On December 30, 1924, American astronomer <strong>Edwin Hubble</strong> shared his breakthrough research on the blurry spiral called <strong>Andromeda (M31)</strong>.</p>
+              <p>Using the giant telescope at Mount Wilson Observatory, Hubble photographed special blinking stars called <strong>Cepheids</strong> to measure how far away Andromeda really was. It turned out Andromeda wasn’t a nearby cloud inside our Milky Way — it was a <strong>whole separate galaxy</strong> packed with billions of stars!</p>
+              <div class="callout callout-coral">
+                <strong>✨ Mind-Blowing Space Fact:</strong> Hubble first estimated Andromeda was about <strong>930,000 light-years</strong> away. With newer telescopes today, scientists know it’s actually around <strong>2.5 million light-years</strong> away! Just five years later, in 1929, Hubble discovered that the entire universe is expanding.
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RIGHT SIDEBAR: SAN RAMON WEATHER -->
+      <aside class="sidebar" aria-label="Weather sidebar">
+        <section id="weather" class="section theme-teal">
+          <div class="section-header">
+            <div class="section-icon">🌦️</div>
+            <div>
+              <h2>San Ramon Weather</h2>
+              <div class="section-sub">Wed, Dec 30, 2026</div>
+            </div>
+          </div>
+
+          <div class="weather-art">
+            <svg width="280" height="120" preserveAspectRatio="xMidYMid meet" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of rainy San Ramon hills with a cheerful umbrella">
+              <rect width="280" height="120" fill="#bae6fd"/>
+              <g fill="#64748b">
+                <circle cx="70" cy="34" r="18"/><circle cx="92" cy="28" r="22"/><circle cx="118" cy="34" r="17"/>
+                <circle cx="182" cy="38" r="16"/><circle cx="204" cy="32" r="20"/><circle cx="228" cy="38" r="15"/>
+              </g>
+              <g stroke="#0284c7" stroke-width="3" stroke-linecap="round">
+                <line x1="68" y1="60" x2="62" y2="74"/><line x1="94" y1="64" x2="88" y2="78"/>
+                <line x1="120" y1="58" x2="114" y2="72"/><line x1="186" y1="62" x2="180" y2="76"/>
+                <line x1="214" y1="60" x2="208" y2="74"/>
+              </g>
+              <path d="M0,100 Q70,74 150,96 T280,92 L280,120 L0,120 Z" fill="#16a34a"/>
+              <g transform="translate(120,68)">
+                <path d="M0,26 A26,24 0 0,1 52,26 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+                <line x1="26" y1="26" x2="26" y2="48" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="weather-today">
+            <div class="weather-location">Today in San Ramon, CA</div>
+            <div class="weather-big">
+              <div class="weather-emoji">🌧️</div>
+              <div>
+                <div class="temp-main">55°F</div>
+                <div class="weather-temp-details">Low: 48°F • Eve: 50°F</div>
+              </div>
+            </div>
+            <p class="weather-conditions">Rainy &amp; Breezy • 80% rain<br>Winds 18 mph SW</p>
+            <div class="weather-note">
+              <strong>⚠️ Storm Watch:</strong> Contra Costa County is under a Bay Area <strong>Flood Watch through Jan 2, 2027</strong>. Watch out for big puddles!
+            </div>
+          </div>
+
+          <div class="feels-box">
+            <strong>🧥 How it feels:</strong> It’s chilly, wet, and breezy outside — it feels closer to <strong>46°F</strong> in the wind! Wear a warm waterproof jacket, a cozy sweater or layers, and rain boots (plus bring an umbrella) before heading out.
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="stars">⭐ 📰 ⭐</div>
+      <p><strong>Kids Times</strong> • Wednesday, December 30, 2026 Edition</p>
+      <p class="footer-note">Illustrated with embedded artwork — opens cleanly offline in Chrome, Safari, or any web browser with zero external downloads!</p>
+      <div class="footer-archive">
+        <a href="archive/2026-12-30.html">Archive: Wed, Dec 30, 2026</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
