@@ -1,6 +1,26 @@
 # Kids Times
 
-A clean, self-contained, 100% offline-ready static newspaper for kids. Content lives in dated JSON files, layout and inline SVG artwork live in a reusable template, and a zero-dependency Python script builds and validates the site into `docs/` for free GitHub Pages hosting.
+## Summary
+
+**Kids Times** is a cheerful, illustrated, 100% offline-ready static newspaper for kids. Each edition includes kid-friendly Top Stories, US News, Science Lab, World News (India & UK), Word of the Week, This Day in History, clickable verified source links for deep dives, and today's San Ramon weather.
+
+- **Live Website:** https://yogeshshrivastava.github.io/kids-times/
+- **Archive:** [docs/archive/](docs/archive/)
+
+---
+
+## How to Update Using the Skill
+
+This repository includes the reusable **`kids-times-edition`** agent skill (`.agents/skills/kids-times-edition/SKILL.md`), which handles checking past editions to avoid repeats, researching fresh stories with verified direct source links, fetching today's San Ramon weather, building and validating the site, visually checking desktop & mobile layouts, and publishing to GitHub Pages.
+
+- **Update on-demand in chat (with preview first):**
+  > *"Create today's Kids Times edition and show me the preview before publishing."*
+- **Update and publish immediately:**
+  > *"Create and publish today's Kids Times edition."*
+- **Automate daily on a schedule:**
+  - Run **`/schedule`** in Antigravity (for example: *"Every morning at 6:30 AM, run the `kids-times-edition` skill to draft today's edition and preview it for my review"* — or auto-publish once validation passes).
+
+---
 
 ## Project Structure
 
@@ -8,91 +28,22 @@ A clean, self-contained, 100% offline-ready static newspaper for kids. Content l
 kids-times/
 ├── data/
 │   ├── editions/
-│   │   └── 2026-12-30.json   # Dated edition content
-│   └── latest.json           # Automatically synced copy of the newest edition
+│   │   └── 2026-12-30.json      # Dated edition content (stories, links, weather)
+│   └── latest.json              # Automatically synced copy of the newest edition
 ├── templates/
-│   └── edition.html          # Reusable HTML, CSS, and built-in inline SVG library
-├── docs/                     # Generated static site (GitHub Pages root)
-│   ├── index.html            # Latest edition
-│   ├── archive/
-│   │   └── 2026-12-30.html   # Dated archive copies
+│   └── edition.html             # Reusable HTML/CSS template & inline SVG library
+├── docs/                        # Generated static site served by GitHub Pages
+│   ├── index.html               # Latest edition
+│   ├── archive/                 # Dated HTML archive copies
 │   └── .nojekyll
-├── build.py                  # Static site generator + strict HTML/CSS/SVG validator
-└── README.md
+├── .agents/skills/
+│   └── kids-times-edition/      # Agent skill for creating & publishing editions
+├── .github/workflows/
+│   └── validate.yml             # CI validation on push/PR
+├── build.py                     # Zero-dependency static site builder & validator
+├── AGENTS.md                    # Technical build, validation, and deployment guide
+├── PLAN.md                      # Phased roadmap (Week 1 laptop → Phase 2 cloud)
+└── README.md                    # Project overview
 ```
 
-## Adding a New Edition
-
-1. Copy the latest edition file to a new dated file in `data/editions/`:
-   ```bash
-   cp data/editions/2026-12-30.json data/editions/2027-01-06.json
-   ```
-2. Update the JSON fields:
-   - `meta.date_iso` (format `YYYY-MM-DD`), `meta.date_display`, `meta.date_short`, and `meta.edition_pill`.
-   - Stories in `top_stories`, `us_news`, `science`, `world_news`, `word_of_week`, and `history`.
-     - Inline emphasis uses `**bold**`, `*italic*`, and `***bold italic***`.
-   - `weather` for **today's San Ramon weather only** plus the kid-friendly `how_it_feels` note (no 5-day forecast).
-   - Illustrations: set `"illustration"` to a built-in key from `templates/edition.html` (such as `"weather-sunny-hills"` or `"weather-rainy-hills"`), or provide a custom `"svg": "<svg width=\"...\" height=\"...\" preserveAspectRatio=\"xMidYMid meet\" ...>...</svg>"` directly in the JSON item (no emojis inside `<svg><text>`).
-
-## Building & Validating
-
-Requires Python 3 (no third-party packages):
-
-```bash
-python3 build.py
-```
-
-This builds `docs/index.html` from the newest edition, writes dated copies into `docs/archive/`, syncs `data/latest.json`, and strictly validates every generated file before writing:
-- Balanced, properly closed HTML tags
-- Unique `id` attributes (no duplicates)
-- Valid `#section` navigation anchors
-- Balanced CSS braces and zero external font/image URLs
-- Strict XML parsing of every inline `<svg>` with explicit `width`, `height`, `preserveAspectRatio`, and zero emojis inside `<svg><text>`
-
-To build a single specific edition:
-
-```bash
-python3 build.py --edition data/editions/2026-12-30.json
-```
-
-## Previewing Locally
-
-Open `docs/index.html` directly in any browser, or run Python's built-in local server:
-
-```bash
-python3 -m http.server 8000 --directory docs
-```
-
-Then visit `http://localhost:8000`.
-
-## Publishing with GitHub Pages
-
-### First-Time Setup (from your laptop)
-
-1. Create a new empty repository on GitHub (e.g., `kids-times`, without initializing a README).
-2. In this folder, make your initial commit and push to GitHub:
-   ```bash
-   git add .
-   git commit -m "Initial Kids Times static site (Dec 30, 2026 edition)"
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-3. In your GitHub repo, open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-5. Select **`main`** and choose **`/docs`** as the folder, then click **Save**.
-6. GitHub Pages will publish `docs/index.html` at `https://<your-username>.github.io/<your-repo>/` (with past editions at `/archive/YYYY-MM-DD.html`).
-
-### Daily Publishing Loop (Week 1)
-
-```bash
-python3 build.py
-git add data/ docs/ templates/
-git commit -m "Kids Times edition: YYYY-MM-DD"
-git push
-```
-
-Every push to `main` is also automatically checked by `.github/workflows/validate.yml`.
-
-## Roadmap & Cloud Automation
-
-See [PLAN.md](PLAN.md) for the phased plan — starting with Week 1 laptop publishing & refinement, followed by Phase 2 daily cloud automation using **Gemini (with Google Search grounding) + GitHub Actions**.
+*For technical build instructions, validation rules, local preview commands, and GitHub Pages deployment details, see [AGENTS.md](AGENTS.md) and [PLAN.md](PLAN.md).*
