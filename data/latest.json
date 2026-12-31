@@ -26,7 +26,8 @@
           "Scientists using a clever new computer method to study fossil skulls in Mongolia’s Gobi Desert found that dinosaurs once labeled as one species (*Velociraptor mongoliensis*) were actually **four distinct species**! One brand-new genus and species is named ***Pterolestes fenex*** — ancient Greek for **“feather/wing thief”** because of the tiny **quill knobs** on its bones where feathers attached.",
           "The other two newly recognized cousins are *Velociraptor galtuul* (named after the Mongolian word for volcano) and *Velociraptor djadokhtari* — showing dinosaur variety was even bigger than scientists realized!"
         ],
-        "source": "Source: ScienceDaily / American Museum of Natural History (Dec 29, 2026)"
+        "source": "ScienceDaily / American Museum of Natural History (Dec 2026)",
+        "source_url": "https://www.sciencedaily.com/releases/2026/12/261219225150.htm"
       },
       {
         "illustration": "iss-spacewalk",
@@ -37,7 +38,8 @@
           "On **December 29, 2026**, NASA astronaut **Anil Menon** and Canadian Space Agency astronaut **Joshua Kutryk** completed a **6-hour, 27-minute** spacewalk outside the International Space Station! They connected four fluid lines to install a spare pump module and moved the broken pump to storage.",
           "Ground teams fired up the new pump and **cooling Loop B** is back to normal! It was the **289th spacewalk** supporting the station (Menon’s 8th and Kutryk’s 5th)."
         ],
-        "source": "Source: NASA Space Station Blog (Dec 29, 2026)"
+        "source": "NASA Space Station Blog (Dec 29, 2026)",
+        "source_url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/"
       }
     ]
   },
@@ -54,7 +56,9 @@
         "title": "5th Graders Raise $4,500+ for Their Teacher’s Family",
         "paragraphs": [
           "Three thoughtful fifth graders teamed up to raise more than **$4,500** to support their teacher after her husband was diagnosed with brain cancer. It’s a big reminder that even kids can make a huge difference when they work together."
-        ]
+        ],
+        "source": "Good News Network",
+        "source_url": "https://www.goodnewsnetwork.org/utah-fifth-graders-hot-chocolate-stand-teacher/"
       },
       {
         "illustration": "healthy-lunch",
@@ -63,7 +67,9 @@
         "title": "Food Allergies in Kids Drop 31%",
         "paragraphs": [
           "A big study following **7,200 children** found that food allergies fell by **31% by age 6** after doctors changed advice on introducing foods like peanuts earlier to babies. More kids can now enjoy meals and school snacks safely!"
-        ]
+        ],
+        "source": "Murdoch Children’s Research Institute",
+        "source_url": "https://www.mcri.edu.au/news/news-stories/childhood-food-allergy-rates-declining"
       },
       {
         "illustration": "gingerbread-run",
@@ -72,7 +78,9 @@
         "title": "The Runaway Gingerbread Man Writes Back!",
         "paragraphs": [
           "After a classroom’s paper Gingerbread Man “escaped” before the holidays, dozens of friendly letters started arriving from all over showing the fun places he’d supposedly visited — turning a classroom story into a giant adventure."
-        ]
+        ],
+        "source": "Good News Network",
+        "source_url": "https://www.goodnewsnetwork.org/after-classrooms-gingerbread-man-escapes-dozens-of-letters-arrive-showing-where-hes-been-look/"
       }
     ],
     "callout": {
@@ -93,7 +101,9 @@
         "title": "Venus Flytrap Plants Inspire Bendy Robots",
         "paragraphs": [
           "A Venus flytrap can snap shut in **less than a second** by shifting its cell walls! Scientists studied this speedy trick in 2026 to help design soft, flexible robots that move fast right when needed."
-        ]
+        ],
+        "source": "Korea.net / KAIST",
+        "source_url": "https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=300329"
       },
       {
         "illustration": "super-animals",
@@ -102,7 +112,9 @@
         "title": "Sharks, Volcano Mice & Smart Slime",
         "paragraphs": [
           "Researchers uncovered cool nature superpowers this year: **Greenland sharks** keep healthy eyesight for centuries in deep, dark water; tiny **Andean mice** live high on volcanoes with thin air; and **snails** tune their slime from sticky to slippery!"
-        ]
+        ],
+        "source": "Smithsonian Magazine",
+        "source_url": "https://www.smithsonianmag.com/innovation/six-scientific-discoveries-from-2026-that-could-lead-to-new-inventions-180990103/"
       },
       {
         "illustration": "webb-telescope",
@@ -111,7 +123,9 @@
         "title": "Webb Telescope Spots “Baby Universe” Stars",
         "paragraphs": [
           "NASA’s James Webb Space Telescope may have spotted some of the **very first stars ever born** inside a small galaxy called Hebe — shining back when the universe was only about **3%** of its age today."
-        ]
+        ],
+        "source": "NASA Science (Webb Telescope)",
+        "source_url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/"
       }
     ]
   },
@@ -129,11 +143,15 @@
         "stories": [
           {
             "title": "🏅 22 Young Champions Honored with National Awards",
-            "text": "On December 26, 2026, President Droupadi Murmu presented the **Pradhan Mantri Rashtriya Bal Puraskar** to **22 inspiring children** from across India for extraordinary bravery, arts, culture, and helping others."
+            "text": "On December 26, 2026, President Droupadi Murmu presented the **Pradhan Mantri Rashtriya Bal Puraskar** to **22 inspiring children** from across India for extraordinary bravery, arts, culture, and helping others.",
+            "source": "The New Indian Express (Dec 26, 2026)",
+            "source_url": "https://www.newindianexpress.com/india/2026/Dec/26/president-murmu-confers-pradhan-mantri-rashtriya-bal-puraskar-on-22-children"
           },
           {
             "title": "🚲 57 Girl Students Receive Bicycles for School",
-            "text": "On December 30 in Delhi, **57 girl students** received brand-new bicycles under the *Vidya Vahini* program — making their trip to school faster, safer, and easier every morning."
+            "text": "On December 30 in Delhi, **57 girl students** received brand-new bicycles under the *Vidya Vahini* program — making their trip to school faster, safer, and easier every morning.",
+            "source": "ANI News (Dec 30, 2026)",
+            "source_url": "https://www.aninews.in/news/national/general-news/delhi-minister-pankaj-kumar-singh-distributes-bicycles-to-57-girl-students-under-8216vidya-vahini8217-scheme20261230224249/"
           }
         ]
       },
@@ -145,18 +163,32 @@
         "stories": [
           {
             "title": "🐾 Wildlife Comeback: Water Voles, Choughs & Puffins!",
-            "text": "Nature is bouncing back in Britain! River surveys in Cambridgeshire found **water voles** (the “Ratty” character from *The Wind in the Willows*) returning naturally to **70%** of sites. Cornwall welcomed **160 chough chicks** (up from 129 last year), Dorset spotted its **first puffling in 30 years**, and a rare northern damselfly was discovered at Brodie Castle in Scotland!"
+            "text": "Nature is bouncing back in Britain! River surveys in Cambridgeshire found **water voles** (the “Ratty” character from *The Wind in the Willows*) returning naturally to **70%** of sites. Cornwall welcomed **160 chough chicks** (up from 129 last year), Dorset spotted its **first puffling in 30 years**, and a rare northern damselfly was discovered at Brodie Castle in Scotland!",
+            "sources": [
+              {
+                "label": "National Trust (Puffling)",
+                "url": "https://www.nationaltrust.org.uk/services/media/2026/july/first-puffling-sighting-in-three-decades-gives-hope-for-dorsets-dwindling-puffin-colony"
+              },
+              {
+                "label": "Conservation & Research Trust (Water Voles)",
+                "url": "https://www.thecrt.co.uk/news/water-voles-make-remarkable-comeback-to-levels-seen-in-1980s-after-mink-eradication-success"
+              }
+            ]
           },
           {
             "title": "🌱 Youth Positivity: Meals, Hope & Green Action",
-            "text": "More than **3 million children** in England can now receive free school meals under new rules launched in September 2026, while ending the two-child benefit limit in April is estimated to lift **450,000 kids** out of poverty. Meanwhile, young people across the UK are teaming up through youth-led groups to push for cleaner energy and greener jobs."
+            "text": "More than **3 million children** in England can now receive free school meals under new rules launched in September 2026, while ending the two-child benefit limit in April is estimated to lift **450,000 kids** out of poverty. Meanwhile, young people across the UK are teaming up through youth-led groups to push for cleaner energy and greener jobs.",
+            "source": "GOV.UK",
+            "source_url": "https://www.gov.uk/government/news/two-child-limit-scrapped-as-historic-bill-to-lift-450000-children-out-of-poverty-becomes-law"
           }
         ]
       }
     ],
     "callout": {
       "label": "🌎 Good News Bonus:",
-      "text": "In Mauritius, the rare echo parakeet went from fewer than 20 birds in the 1990s to **more than 500** today — showing how protecting native plants helps wildlife recover!"
+      "text": "In Mauritius, the rare echo parakeet went from fewer than 20 birds in the 1990s to **more than 500** today — showing how protecting native plants helps wildlife recover!",
+      "source": "Zoological Society of London (ZSL)",
+      "source_url": "https://www.zsl.org/what-we-do/projects/echo-parakeet-management-programme"
     }
   },
   "word_of_week": {
@@ -200,7 +232,9 @@
     "callout": {
       "label": "✨ Mind-Blowing Space Fact:",
       "text": "Hubble first estimated Andromeda was about **930,000 light-years** away. With newer telescopes today, scientists know it’s actually around **2.5 million light-years** away! Just five years later, in 1929, Hubble discovered that the entire universe is expanding."
-    }
+    },
+    "source": "NASA Science (Hubble Space Telescope)",
+    "source_url": "https://science.nasa.gov/missions/hubble/anniversary-of-edwin-hubbles-great-discovery/"
   },
   "weather": {
     "icon": "🌦️",
@@ -223,6 +257,8 @@
     "how_it_feels": {
       "label": "🧥 How it feels:",
       "text": "It’s chilly, wet, and breezy outside — it feels closer to **46°F** in the wind! Wear a warm waterproof jacket, a cozy sweater or layers, and rain boots (plus bring an umbrella) before heading out."
-    }
+    },
+    "source": "National Weather Service (San Ramon, CA)",
+    "source_url": "https://forecast.weather.gov/MapClick.php?lat=37.7799&lon=-121.978"
   }
 }

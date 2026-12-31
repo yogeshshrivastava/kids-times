@@ -48,7 +48,7 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -141,21 +141,8 @@
       transform: translateY(-1px);
     }
 
-    /* Main Content + Right Weather Sidebar */
-    .main-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 24px;
-      align-items: start;
-    }
-
+    /* Main Single-Column Content Flow */
     .main-column {
-      min-width: 0;
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 84px;
       min-width: 0;
     }
 
@@ -168,11 +155,6 @@
       margin-bottom: 24px;
       box-shadow: var(--shadow);
       scroll-margin-top: 84px;
-    }
-
-    .sidebar .section {
-      padding: 20px;
-      margin-bottom: 0;
     }
 
     .section-header {
@@ -199,10 +181,6 @@
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.48rem;
       line-height: 1.15;
-    }
-
-    .sidebar .section-header h2 {
-      font-size: 1.24rem;
     }
 
     .section-sub {
@@ -308,6 +286,42 @@
       font-size: 0.78rem;
       color: var(--muted);
       font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .story-source {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .callout-source {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-source {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .source-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(37, 99, 235, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .source-link:hover {
+      color: #1d4ed8;
+      border-bottom-style: solid;
+      border-bottom-color: #1d4ed8;
     }
 
     .badge {
@@ -330,11 +344,24 @@
     .badge-teal { background: #ccfbf1; color: #0f766e; }
     .badge-gold { background: #fef9c3; color: #a16207; }
 
-    /* Sidebar Weather Layout */
+    /* Bottom Weather Layout (Today Only) */
+    .weather-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.15fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .weather-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
     .weather-art {
       border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 12px;
       border: 1px solid #99f6e4;
       line-height: 0;
     }
@@ -349,8 +376,10 @@
       background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
       color: #fff;
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .weather-location {
@@ -401,10 +430,11 @@
       background: var(--soft-teal);
       border: 1px solid #99f6e4;
       border-radius: 14px;
-      padding: 14px 15px;
-      font-size: 0.9rem;
+      padding: 14px 16px;
+      font-size: 0.92rem;
       line-height: 1.5;
       color: #0f172a;
+      flex: 1;
     }
 
     .feels-box strong {
@@ -676,17 +706,11 @@
     }
 
     /* Responsive adjustments */
-    @media (max-width: 900px) {
-      .main-layout {
+    @media (max-width: 760px) {
+      .weather-grid {
         grid-template-columns: 1fr;
       }
 
-      .sidebar {
-        position: static;
-      }
-    }
-
-    @media (max-width: 700px) {
       .history-grid {
         grid-template-columns: 1fr;
       }
@@ -708,12 +732,6 @@
       }
       .nav-bar, .footer-archive {
         display: none;
-      }
-      .main-layout {
-        grid-template-columns: 1fr 260px;
-      }
-      .sidebar {
-        position: static;
       }
       .section, .masthead {
         box-shadow: none;
@@ -747,10 +765,8 @@
       <a href="#weather">🌦️ Weather</a>
     </nav>
 
-    <!-- MAIN TWO-COLUMN LAYOUT -->
-    <div class="main-layout">
-      <!-- MAIN NEWS COLUMN -->
-      <main class="main-column">
+    <!-- MAIN CONTENT -->
+    <main class="main-column">
         <section id="top-stories" class="section theme-indigo">
           <div class="section-header">
             <div class="section-icon">🌟</div>
@@ -814,7 +830,7 @@
                 <h3>Hidden Dinosaur Cousins Were Hiding as Velociraptors!</h3>
                 <p>Scientists using a clever new computer method to study fossil skulls in Mongolia’s Gobi Desert found that dinosaurs once labeled as one species (<em>Velociraptor mongoliensis</em>) were actually <strong>four distinct species</strong>! One brand-new genus and species is named <strong><em>Pterolestes fenex</em></strong> — ancient Greek for <strong>“feather/wing thief”</strong> because of the tiny <strong>quill knobs</strong> on its bones where feathers attached.</p>
                 <p>The other two newly recognized cousins are <em>Velociraptor galtuul</em> (named after the Mongolian word for volcano) and <em>Velociraptor djadokhtari</em> — showing dinosaur variety was even bigger than scientists realized!</p>
-                <div class="source-tag">Source: ScienceDaily / American Museum of Natural History (Dec 29, 2026)</div>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.sciencedaily.com/releases/2026/12/261219225150.htm" target="_blank" rel="noopener noreferrer">ScienceDaily / American Museum of Natural History (Dec 2026)&nbsp;↗</a></div>
               </div>
             </article>
 
@@ -885,7 +901,7 @@
                 <h3>Astronauts Complete 6.5-Hour Spacewalk to Fix Cooling Pump</h3>
                 <p>On <strong>December 29, 2026</strong>, NASA astronaut <strong>Anil Menon</strong> and Canadian Space Agency astronaut <strong>Joshua Kutryk</strong> completed a <strong>6-hour, 27-minute</strong> spacewalk outside the International Space Station! They connected four fluid lines to install a spare pump module and moved the broken pump to storage.</p>
                 <p>Ground teams fired up the new pump and <strong>cooling Loop B</strong> is back to normal! It was the <strong>289th spacewalk</strong> supporting the station (Menon’s 8th and Kutryk’s 5th).</p>
-                <div class="source-tag">Source: NASA Space Station Blog (Dec 29, 2026)</div>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/" target="_blank" rel="noopener noreferrer">NASA Space Station Blog (Dec 29, 2026)&nbsp;↗</a></div>
               </div>
             </article>
           </div>
@@ -925,6 +941,7 @@
                 <span class="badge badge-blue">Kid Heroes</span>
                 <h3>5th Graders Raise $4,500+ for Their Teacher’s Family</h3>
                 <p>Three thoughtful fifth graders teamed up to raise more than <strong>$4,500</strong> to support their teacher after her husband was diagnosed with brain cancer. It’s a big reminder that even kids can make a huge difference when they work together.</p>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.goodnewsnetwork.org/utah-fifth-graders-hot-chocolate-stand-teacher/" target="_blank" rel="noopener noreferrer">Good News Network&nbsp;↗</a></div>
               </div>
             </article>
 
@@ -951,6 +968,7 @@
                 <span class="badge badge-teal">Health Win</span>
                 <h3>Food Allergies in Kids Drop 31%</h3>
                 <p>A big study following <strong>7,200 children</strong> found that food allergies fell by <strong>31% by age 6</strong> after doctors changed advice on introducing foods like peanuts earlier to babies. More kids can now enjoy meals and school snacks safely!</p>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.mcri.edu.au/news/news-stories/childhood-food-allergy-rates-declining" target="_blank" rel="noopener noreferrer">Murdoch Children’s Research Institute&nbsp;↗</a></div>
               </div>
             </article>
 
@@ -988,6 +1006,7 @@
                 <span class="badge badge-coral">Just for Fun</span>
                 <h3>The Runaway Gingerbread Man Writes Back!</h3>
                 <p>After a classroom’s paper Gingerbread Man “escaped” before the holidays, dozens of friendly letters started arriving from all over showing the fun places he’d supposedly visited — turning a classroom story into a giant adventure.</p>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.goodnewsnetwork.org/after-classrooms-gingerbread-man-escapes-dozens-of-letters-arrive-showing-where-hes-been-look/" target="_blank" rel="noopener noreferrer">Good News Network&nbsp;↗</a></div>
               </div>
             </article>
           </div>
@@ -1027,6 +1046,7 @@
                 <span class="badge badge-purple">Soft Robotics</span>
                 <h3>Venus Flytrap Plants Inspire Bendy Robots</h3>
                 <p>A Venus flytrap can snap shut in <strong>less than a second</strong> by shifting its cell walls! Scientists studied this speedy trick in 2026 to help design soft, flexible robots that move fast right when needed.</p>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=300329" target="_blank" rel="noopener noreferrer">Korea.net / KAIST&nbsp;↗</a></div>
               </div>
             </article>
 
@@ -1053,6 +1073,7 @@
                 <span class="badge badge-green">Super Animals</span>
                 <h3>Sharks, Volcano Mice &amp; Smart Slime</h3>
                 <p>Researchers uncovered cool nature superpowers this year: <strong>Greenland sharks</strong> keep healthy eyesight for centuries in deep, dark water; tiny <strong>Andean mice</strong> live high on volcanoes with thin air; and <strong>snails</strong> tune their slime from sticky to slippery!</p>
+                <div class="source-tag">Source: <a class="source-link" href="https://www.smithsonianmag.com/innovation/six-scientific-discoveries-from-2026-that-could-lead-to-new-inventions-180990103/" target="_blank" rel="noopener noreferrer">Smithsonian Magazine&nbsp;↗</a></div>
               </div>
             </article>
 
@@ -1082,6 +1103,7 @@
                 <span class="badge badge-blue">Deep Space</span>
                 <h3>Webb Telescope Spots “Baby Universe” Stars</h3>
                 <p>NASA’s James Webb Space Telescope may have spotted some of the <strong>very first stars ever born</strong> inside a small galaxy called Hebe — shining back when the universe was only about <strong>3%</strong> of its age today.</p>
+                <div class="source-tag">Source: <a class="source-link" href="https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/" target="_blank" rel="noopener noreferrer">NASA Science (Webb Telescope)&nbsp;↗</a></div>
               </div>
             </article>
           </div>
@@ -1128,11 +1150,13 @@
                 <div class="story-item">
                   <h4>🏅 22 Young Champions Honored with National Awards</h4>
                   <p>On December 26, 2026, President Droupadi Murmu presented the <strong>Pradhan Mantri Rashtriya Bal Puraskar</strong> to <strong>22 inspiring children</strong> from across India for extraordinary bravery, arts, culture, and helping others.</p>
+                  <div class="story-source">Source: <a class="source-link" href="https://www.newindianexpress.com/india/2026/Dec/26/president-murmu-confers-pradhan-mantri-rashtriya-bal-puraskar-on-22-children" target="_blank" rel="noopener noreferrer">The New Indian Express (Dec 26, 2026)&nbsp;↗</a></div>
                 </div>
 
                 <div class="story-item">
                   <h4>🚲 57 Girl Students Receive Bicycles for School</h4>
                   <p>On December 30 in Delhi, <strong>57 girl students</strong> received brand-new bicycles under the <em>Vidya Vahini</em> program — making their trip to school faster, safer, and easier every morning.</p>
+                  <div class="story-source">Source: <a class="source-link" href="https://www.aninews.in/news/national/general-news/delhi-minister-pankaj-kumar-singh-distributes-bicycles-to-57-girl-students-under-8216vidya-vahini8217-scheme20261230224249/" target="_blank" rel="noopener noreferrer">ANI News (Dec 30, 2026)&nbsp;↗</a></div>
                 </div>
               </div>
             </div>
@@ -1178,11 +1202,13 @@
                 <div class="story-item">
                   <h4>🐾 Wildlife Comeback: Water Voles, Choughs &amp; Puffins!</h4>
                   <p>Nature is bouncing back in Britain! River surveys in Cambridgeshire found <strong>water voles</strong> (the “Ratty” character from <em>The Wind in the Willows</em>) returning naturally to <strong>70%</strong> of sites. Cornwall welcomed <strong>160 chough chicks</strong> (up from 129 last year), Dorset spotted its <strong>first puffling in 30 years</strong>, and a rare northern damselfly was discovered at Brodie Castle in Scotland!</p>
+                  <div class="story-source">Sources: <a class="source-link" href="https://www.nationaltrust.org.uk/services/media/2026/july/first-puffling-sighting-in-three-decades-gives-hope-for-dorsets-dwindling-puffin-colony" target="_blank" rel="noopener noreferrer">National Trust (Puffling)&nbsp;↗</a> · <a class="source-link" href="https://www.thecrt.co.uk/news/water-voles-make-remarkable-comeback-to-levels-seen-in-1980s-after-mink-eradication-success" target="_blank" rel="noopener noreferrer">Conservation &amp; Research Trust (Water Voles)&nbsp;↗</a></div>
                 </div>
 
                 <div class="story-item">
                   <h4>🌱 Youth Positivity: Meals, Hope &amp; Green Action</h4>
                   <p>More than <strong>3 million children</strong> in England can now receive free school meals under new rules launched in September 2026, while ending the two-child benefit limit in April is estimated to lift <strong>450,000 kids</strong> out of poverty. Meanwhile, young people across the UK are teaming up through youth-led groups to push for cleaner energy and greener jobs.</p>
+                  <div class="story-source">Source: <a class="source-link" href="https://www.gov.uk/government/news/two-child-limit-scrapped-as-historic-bill-to-lift-450000-children-out-of-poverty-becomes-law" target="_blank" rel="noopener noreferrer">GOV.UK&nbsp;↗</a></div>
                 </div>
               </div>
             </div>
@@ -1190,6 +1216,7 @@
 
           <div class="callout callout-green">
             <strong>🌎 Good News Bonus:</strong> In Mauritius, the rare echo parakeet went from fewer than 20 birds in the 1990s to <strong>more than 500</strong> today — showing how protecting native plants helps wildlife recover!
+            <div class="callout-source">Source: <a class="source-link" href="https://www.zsl.org/what-we-do/projects/echo-parakeet-management-programme" target="_blank" rel="noopener noreferrer">Zoological Society of London (ZSL)&nbsp;↗</a></div>
           </div>
         </section>
         <section id="word-of-week" class="section theme-gold">
@@ -1291,13 +1318,10 @@
               <div class="callout callout-coral">
                 <strong>✨ Mind-Blowing Space Fact:</strong> Hubble first estimated Andromeda was about <strong>930,000 light-years</strong> away. With newer telescopes today, scientists know it’s actually around <strong>2.5 million light-years</strong> away! Just five years later, in 1929, Hubble discovered that the entire universe is expanding.
               </div>
+              <div class="section-source">Source: <a class="source-link" href="https://science.nasa.gov/missions/hubble/anniversary-of-edwin-hubbles-great-discovery/" target="_blank" rel="noopener noreferrer">NASA Science (Hubble Space Telescope)&nbsp;↗</a></div>
             </div>
           </div>
         </section>
-      </main>
-
-      <!-- RIGHT SIDEBAR: SAN RAMON WEATHER -->
-      <aside class="sidebar" aria-label="Weather sidebar">
         <section id="weather" class="section theme-teal">
           <div class="section-header">
             <div class="section-icon">🌦️</div>
@@ -1307,47 +1331,50 @@
             </div>
           </div>
 
-          <div class="weather-art">
-            <svg width="280" height="120" preserveAspectRatio="xMidYMid meet" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of rainy San Ramon hills with a cheerful umbrella">
-              <rect width="280" height="120" fill="#bae6fd"/>
-              <g fill="#64748b">
-                <circle cx="70" cy="34" r="18"/><circle cx="92" cy="28" r="22"/><circle cx="118" cy="34" r="17"/>
-                <circle cx="182" cy="38" r="16"/><circle cx="204" cy="32" r="20"/><circle cx="228" cy="38" r="15"/>
-              </g>
-              <g stroke="#0284c7" stroke-width="3" stroke-linecap="round">
-                <line x1="68" y1="60" x2="62" y2="74"/><line x1="94" y1="64" x2="88" y2="78"/>
-                <line x1="120" y1="58" x2="114" y2="72"/><line x1="186" y1="62" x2="180" y2="76"/>
-                <line x1="214" y1="60" x2="208" y2="74"/>
-              </g>
-              <path d="M0,100 Q70,74 150,96 T280,92 L280,120 L0,120 Z" fill="#16a34a"/>
-              <g transform="translate(120,68)">
-                <path d="M0,26 A26,24 0 0,1 52,26 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
-                <line x1="26" y1="26" x2="26" y2="48" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-              </g>
-            </svg>
-          </div>
-
-          <div class="weather-today">
-            <div class="weather-location">Today in San Ramon, CA</div>
-            <div class="weather-big">
-              <div class="weather-emoji">🌧️</div>
-              <div>
-                <div class="temp-main">55°F</div>
-                <div class="weather-temp-details">Low: 48°F • Eve: 50°F</div>
+          <div class="weather-grid">
+            <div class="weather-today">
+              <div class="weather-location">Today in San Ramon, CA</div>
+              <div class="weather-big">
+                <div class="weather-emoji">🌧️</div>
+                <div>
+                  <div class="temp-main">55°F</div>
+                  <div class="weather-temp-details">Low: 48°F • Eve: 50°F</div>
+                </div>
+              </div>
+              <p class="weather-conditions">Rainy &amp; Breezy • 80% rain<br>Winds 18 mph SW</p>
+              <div class="weather-note">
+                <strong>⚠️ Storm Watch:</strong> Contra Costa County is under a Bay Area <strong>Flood Watch through Jan 2, 2027</strong>. Watch out for big puddles!
               </div>
             </div>
-            <p class="weather-conditions">Rainy &amp; Breezy • 80% rain<br>Winds 18 mph SW</p>
-            <div class="weather-note">
-              <strong>⚠️ Storm Watch:</strong> Contra Costa County is under a Bay Area <strong>Flood Watch through Jan 2, 2027</strong>. Watch out for big puddles!
+
+            <div class="weather-side">
+              <div class="weather-art">
+                <svg width="280" height="120" preserveAspectRatio="xMidYMid meet" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of rainy San Ramon hills with a cheerful umbrella">
+                  <rect width="280" height="120" fill="#bae6fd"/>
+                  <g fill="#64748b">
+                    <circle cx="70" cy="34" r="18"/><circle cx="92" cy="28" r="22"/><circle cx="118" cy="34" r="17"/>
+                    <circle cx="182" cy="38" r="16"/><circle cx="204" cy="32" r="20"/><circle cx="228" cy="38" r="15"/>
+                  </g>
+                  <g stroke="#0284c7" stroke-width="3" stroke-linecap="round">
+                    <line x1="68" y1="60" x2="62" y2="74"/><line x1="94" y1="64" x2="88" y2="78"/>
+                    <line x1="120" y1="58" x2="114" y2="72"/><line x1="186" y1="62" x2="180" y2="76"/>
+                    <line x1="214" y1="60" x2="208" y2="74"/>
+                  </g>
+                  <path d="M0,100 Q70,74 150,96 T280,92 L280,120 L0,120 Z" fill="#16a34a"/>
+                  <g transform="translate(120,68)">
+                    <path d="M0,26 A26,24 0 0,1 52,26 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/>
+                    <line x1="26" y1="26" x2="26" y2="48" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="feels-box">
+                <strong>🧥 How it feels:</strong> It’s chilly, wet, and breezy outside — it feels closer to <strong>46°F</strong> in the wind! Wear a warm waterproof jacket, a cozy sweater or layers, and rain boots (plus bring an umbrella) before heading out.
+              </div>
             </div>
           </div>
-
-          <div class="feels-box">
-            <strong>🧥 How it feels:</strong> It’s chilly, wet, and breezy outside — it feels closer to <strong>46°F</strong> in the wind! Wear a warm waterproof jacket, a cozy sweater or layers, and rain boots (plus bring an umbrella) before heading out.
-          </div>
+          <div class="section-source">Source: <a class="source-link" href="https://forecast.weather.gov/MapClick.php?lat=37.7799&amp;lon=-121.978" target="_blank" rel="noopener noreferrer">National Weather Service (San Ramon, CA)&nbsp;↗</a></div>
         </section>
-      </aside>
-    </div>
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer">

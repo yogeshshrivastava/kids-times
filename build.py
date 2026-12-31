@@ -194,6 +194,57 @@ def render_section_header(icon: str, title: str, subtitle: str) -> str:
     )
 
 
+def render_source_html(
+    item: dict[str, Any],
+    context: str,
+    css_class: str = "source-tag",
+    indent: int = 16,
+) -> str:
+    """Render clickable source link(s) if present on a story, callout, or section."""
+    links: list[str] = []
+
+    sources_list = item.get("sources")
+    if sources_list:
+        for idx, entry in enumerate(sources_list):
+            label = str(entry.get("label", "")).strip()
+            url = str(entry.get("url", "")).strip()
+            if not label:
+                raise ValidationError(f"{context}.sources[{idx}]: missing 'label'.")
+            if url:
+                if not url.startswith("https://"):
+                    raise ValidationError(
+                        f"{context}.sources[{idx}]: source URL must start with https:// (got '{url}')."
+                    )
+                links.append(
+                    f'<a class="source-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+                    f"{esc(label)}&nbsp;↗</a>"
+                )
+            else:
+                links.append(esc(label))
+    elif item.get("source"):
+        label = str(item["source"]).strip()
+        label_clean = re.sub(r"^Source:\s*", "", label, flags=re.IGNORECASE)
+        url = str(item.get("source_url", "")).strip()
+        if url:
+            if not url.startswith("https://"):
+                raise ValidationError(
+                    f"{context}: source_url must start with https:// (got '{url}')."
+                )
+            links.append(
+                f'<a class="source-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer">'
+                f"{esc(label_clean)}&nbsp;↗</a>"
+            )
+        else:
+            links.append(esc(label_clean))
+
+    if not links:
+        return ""
+
+    prefix = "Sources:" if len(links) > 1 else "Source:"
+    pad = " " * indent
+    return f'\n{pad}<div class="{esc(css_class)}">{prefix} {" · ".join(links)}</div>'
+
+
 def render_story_card(
     story: dict[str, Any],
     svg_library: dict[str, str],
@@ -214,9 +265,7 @@ def render_story_card(
 
     card_cls = "card card-featured" if featured else "card"
     para_lines = "\n".join(f"                <p>{format_inline(p)}</p>" for p in paragraphs)
-    source_html = ""
-    if story.get("source"):
-        source_html = f'\n                <div class="source-tag">{esc(story["source"])}</div>'
+    source_html = render_source_html(story, context, css_class="source-tag", indent=16)
 
     return (
         f'            <article class="{card_cls}">\n'
@@ -232,14 +281,15 @@ def render_story_card(
     )
 
 
-def render_callout(callout: dict[str, Any] | None, color: str) -> str:
+def render_callout(callout: dict[str, Any] | None, color: str, context: str = "callout") -> str:
     if not callout:
         return ""
     label = esc(callout["label"])
     text = format_inline(callout["text"])
+    source_html = render_source_html(callout, context, css_class="callout-source", indent=12)
     return (
         f'\n\n          <div class="callout callout-{esc(color)}">\n'
-        f"            <strong>{label}</strong> {text}\n"
+        f"            <strong>{label}</strong> {text}{source_html}\n"
         "          </div>"
     )
 
@@ -300,13 +350,21 @@ def render_world_news(section: dict[str, Any], svg_library: dict[str, str]) -> s
     for i, ed in enumerate(section["editions"]):
         svg_markup = resolve_svg(ed, svg_library, f"world_news.editions[{i}]")
         key = re.sub(r"[^a-z0-9-]", "", str(ed.get("key", "india")).lower()) or "india"
-        stories_html = "\n\n".join(
-            '                <div class="story-item">\n'
-            f'                  <h4>{esc(st["title"])}</h4>\n'
-            f'                  <p>{format_inline(st["text"])}</p>\n'
-            "                </div>"
-            for st in ed["stories"]
-        )
+        story_blocks = []
+        for j, st in enumerate(ed["stories"]):
+            st_source = render_source_html(
+                st,
+                f"world_news.editions[{i}].stories[{j}]",
+                css_class="story-source",
+                indent=18,
+            )
+            story_blocks.append(
+                '                <div class="story-item">\n'
+                f'                  <h4>{esc(st["title"])}</h4>\n'
+                f'                  <p>{format_inline(st["text"])}</p>{st_source}\n'
+                "                </div>"
+            )
+        stories_html = "\n\n".join(story_blocks)
         editions_html.append(
             f'            <div class="edition-box edition-{key}">\n'
             '              <div class="edition-art">\n'
@@ -318,7 +376,7 @@ def render_world_news(section: dict[str, Any], svg_library: dict[str, str]) -> s
             "              </div>\n"
             "            </div>"
         )
-    callout = render_callout(section.get("callout"), "green")
+    callout = render_callout(section.get("callout"), "green", context="world_news.callout")
     return (
         '        <section id="world-news" class="section theme-green">\n'
         f"{header}\n\n"
@@ -372,6 +430,7 @@ def render_history(section: dict[str, Any], svg_library: dict[str, str]) -> str:
             f'                <strong>{esc(c["label"])}</strong> {format_inline(c["text"])}\n'
             "              </div>"
         )
+    source_html = render_source_html(section, "history", css_class="section-source", indent=14)
     return (
         '        <section id="history" class="section theme-coral">\n'
         f"{header}\n\n"
@@ -387,7 +446,7 @@ def render_history(section: dict[str, Any], svg_library: dict[str, str]) -> str:
         "            </div>\n\n"
         '            <div class="history-copy">\n'
         f'              <h3 class="history-headline">{esc(section["headline"])}</h3>\n'
-        f"{paragraphs_html}{callout_html}\n"
+        f"{paragraphs_html}{callout_html}{source_html}\n"
         "            </div>\n"
         "          </div>\n"
         "        </section>"
@@ -402,31 +461,36 @@ def render_weather(section: dict[str, Any], svg_library: dict[str, str]) -> str:
     if section.get("note"):
         n = section["note"]
         note_html = (
-            '\n            <div class="weather-note">\n'
-            f'              <strong>{esc(n["label"])}</strong> {format_inline(n["text"])}\n'
-            "            </div>"
+            '\n              <div class="weather-note">\n'
+            f'                <strong>{esc(n["label"])}</strong> {format_inline(n["text"])}\n'
+            "              </div>"
         )
     feels = section["how_it_feels"]
+    source_html = render_source_html(section, "weather", css_class="section-source", indent=10)
     return (
         '        <section id="weather" class="section theme-teal">\n'
         f"{header}\n\n"
-        '          <div class="weather-art">\n'
-        f"{indent_block(svg_markup, 12)}\n"
-        "          </div>\n\n"
-        '          <div class="weather-today">\n'
-        f'            <div class="weather-location">{esc(section["location_label"])}</div>\n'
-        '            <div class="weather-big">\n'
-        f'              <div class="weather-emoji">{esc(section["emoji"])}</div>\n'
-        "              <div>\n"
-        f'                <div class="temp-main">{esc(section["temp_main"])}</div>\n'
-        f'                <div class="weather-temp-details">{esc(section["temp_details"])}</div>\n'
+        '          <div class="weather-grid">\n'
+        '            <div class="weather-today">\n'
+        f'              <div class="weather-location">{esc(section["location_label"])}</div>\n'
+        '              <div class="weather-big">\n'
+        f'                <div class="weather-emoji">{esc(section["emoji"])}</div>\n'
+        "                <div>\n"
+        f'                  <div class="temp-main">{esc(section["temp_main"])}</div>\n'
+        f'                  <div class="weather-temp-details">{esc(section["temp_details"])}</div>\n'
+        "                </div>\n"
+        "              </div>\n"
+        f'              <p class="weather-conditions">{conditions_html}</p>{note_html}\n'
+        "            </div>\n\n"
+        '            <div class="weather-side">\n'
+        '              <div class="weather-art">\n'
+        f"{indent_block(svg_markup, 16)}\n"
+        "              </div>\n"
+        '              <div class="feels-box">\n'
+        f'                <strong>{esc(feels["label"])}</strong> {format_inline(feels["text"])}\n'
         "              </div>\n"
         "            </div>\n"
-        f'            <p class="weather-conditions">{conditions_html}</p>{note_html}\n'
-        "          </div>\n\n"
-        '          <div class="feels-box">\n'
-        f'            <strong>{esc(feels["label"])}</strong> {format_inline(feels["text"])}\n'
-        "          </div>\n"
+        f"          </div>{source_html}\n"
         "        </section>"
     )
 
@@ -557,6 +621,18 @@ class _StrictHTMLValidator(HTMLParser):
             href = attr_map["href"].strip()
             if href.startswith("#"):
                 self.hash_links.append((href[1:], line, self.nav_depth > 0))
+            elif re.match(r"^javascript:", href, re.IGNORECASE):
+                self.errors.append(f"Line {line}: disallowed javascript: link on <a>.")
+            elif re.match(r"^https?://", href, re.IGNORECASE):
+                if not href.startswith("https://"):
+                    self.errors.append(f"Line {line}: external link should use https:// ({href}).")
+                if attr_map.get("target") != "_blank":
+                    self.errors.append(f"Line {line}: external link must set target='_blank' ({href}).")
+                rel_tokens = set(attr_map.get("rel", "").lower().split())
+                if not {"noopener", "noreferrer"}.issubset(rel_tokens):
+                    self.errors.append(
+                        f"Line {line}: external link must set rel='noopener noreferrer' ({href})."
+                    )
 
         # Check for external image/font/script/stylesheet dependencies.
         for attr_name in ("src", "href"):
